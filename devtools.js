@@ -25,6 +25,20 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  function mirrorStatus(source) {
+    if (!source) return;
+    const update = () => {
+      if (source.hidden || !source.textContent) return;
+      const kind = source.classList.contains('error') ? 'error' : source.classList.contains('success') ? 'success' : '';
+      setTaskStatus(source.textContent, kind);
+    };
+    new MutationObserver(update).observe(source, { attributes: true, childList: true, subtree: true });
+    update();
+  }
+
+  mirrorStatus($('pagesBuilderStatus'));
+  mirrorStatus(ui.workflowStatus);
+
   function targetParts() {
     const value = ui.repo.value.trim();
     const parts = value.split('/');
@@ -205,9 +219,13 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
     goTo('pages-studio');
     const publishButton = $('pagesPublishButton');
     const confirmation = $('pagesConfirm');
-    if (publishButton.disabled || !confirmation.checked) {
+    if (publishButton.disabled) {
       setTaskStatus(t('pagesBuilder.reviewBeforePublish'), 'error');
-      $('pagesConfirmRow').hidden = false;
+      $('pagesPreviewButton').focus({ preventScroll: true });
+      return;
+    }
+    if (!confirmation.checked) {
+      setTaskStatus(t('pagesBuilder.reviewBeforePublish'), 'error');
       confirmation.focus({ preventScroll: true });
       return;
     }

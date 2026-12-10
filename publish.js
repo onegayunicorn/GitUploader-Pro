@@ -1,5 +1,8 @@
 const APP_PATHS = [
   'index.html',
+  'prompt-engine.html',
+  'prompt-engine.js',
+  'prompt-engine.css',
   'main.js',
   'devtools.js',
   'pages-builder.js',

@@ -1,6 +1,15 @@
 {
-  "pagesBuilder.title": "Pages build tasks",
+  "pagesBuilder.taskGroup": "Pages builder tasks",
   "pagesBuilder.previewTask": "Prepare Pages preview",
+  "pagesBuilder.previewHelp": "Build and review static files before publishing.",
+  "pagesBuilder.previewAction": "Open builder",
+  "pagesBuilder.previewStarted": "Pages preview is being prepared in the Studio above.",
   "pagesBuilder.workflowTask": "Load repository workflows",
-  "pagesBuilder.publishTask": "Publish reviewed Pages site"
+  "pagesBuilder.workflowHelp": "Run configured remote builds and pipelines.",
+  "pagesBuilder.workflowAction": "Load workflows",
+  "pagesBuilder.publishTask": "Publish reviewed Pages site",
+  "pagesBuilder.publishHelp": "Requires a fresh preview and explicit confirmation.",
+  "pagesBuilder.publishAction": "Publish site",
+  "pagesBuilder.reviewBeforePublish": "Prepare the Pages preview and confirm its file list before publishing.",
+  "pagesBuilder.publishStarted": "Publishing the reviewed Pages site…"
 }

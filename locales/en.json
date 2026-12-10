@@ -1,5 +1,5 @@
 {
-  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app" },
+  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app", "promptEngine": "Prompt Engine" },
   "hero": {
     "eyebrow": "A calmer way to move code",
     "titleFirst": "Bring repositories together.", "titleSecond": "Keep every path safe.",
@@ -116,7 +116,7 @@
   },
   "closing": { "eyebrow": "LESS CHORE, MORE CLARITY", "titleFirst": "Make the next repo import", "titleSecond": "a reviewable one.", "cta": "Start an import" },
   "footer": { "copy": "Empowering developers to focus on code, not commands." },
-  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "pages": "Pages", "tools": "Tools", "readme": "README" },
+  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "pages": "Pages", "tools": "Tools", "readme": "README", "promptEngine": "Prompt" },
   "readme": {
     "eyebrow": "PROJECT README", "title": "A review-first GitHub companion.",
     "body": "GitUploader Pro helps you inspect repository snapshots, commit imports under vendor/, and launch configured Actions workflows—without pretending browser code can run a local build.",
@@ -148,5 +148,24 @@
     "workflowFailed": "Could not load workflows. Check repository access and Actions permissions.", "dispatching": "Dispatching…",
     "noBranch": "The repository has no default branch. Enter a branch above.", "dispatched": "Dispatched {name} on {ref}. Check the repository Actions tab for progress.",
     "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access."
+  },
+  "prompt": {
+    "navAria": "Prompt Engine navigation", "home": "Home", "importer": "Repository importer", "navTitle": "Prompt Engine",
+    "eyebrow": "A REUSABLE WRITING TOOL", "title": "Prompt Engine",
+    "intro": "Write an instruction, add context if you need it, and generate a clear response. Your prompt is sent only when you choose Generate.",
+    "modelLabel": "Text model · DeepSeek V4 Flash Instant", "costNote": "Estimated 1 credit per run", "workspaceAria": "Prompt workspace",
+    "instructionsLabel": "Instructions", "instructionsPlaceholder": "Set the role, tone, and constraints for the response.",
+    "instructionsHelp": "These guide the response. Avoid adding secrets or private credentials.",
+    "promptLabel": "Your prompt", "promptPlaceholder": "What would you like the engine to do?", "counter": "{count} / 12000",
+    "contextLabel": "Extra context (optional)", "contextPlaceholder": "Paste relevant, non-sensitive context here.",
+    "responseStyleLabel": "Response length", "styleConcise": "Concise", "styleBalanced": "Balanced", "styleDetailed": "Detailed",
+    "generate": "Generate response", "generating": "Generating…", "reset": "Clear inputs", "promptRequired": "Enter a prompt before generating.",
+    "working": "Generating your response…", "failed": "Could not generate a response.", "complete": "Response ready.",
+    "outputEyebrow": "OUTPUT", "outputTitle": "Generated response", "copy": "Copy",
+    "empty": "Your result will appear here. Start with a specific task for the clearest answer.",
+    "privacy": "This browser page does not store an API key. Generation uses the Miniapps AI service and may require sign-in or credits.",
+    "copied": "Response copied to clipboard.", "copyFailed": "Could not copy automatically. Select the response and copy it manually.",
+    "footer": "A separate workspace from the GitUploader Pro home page.",
+    "startupFailed": "Prompt Engine could not start. Refresh the page and try again."
   }
 }

@@ -12,6 +12,7 @@ GitUploader Pro is a browser-based GitHub companion for reviewing repository sna
 - **Pages Studio:** create a separate static page under `sites/name/`, configure its virtual host label and oscillator waveform/frequency/level, preview the generated page, host mapping, and oscillator config, then commit them to a selected repository. The generated tone runs in the visitor’s browser.
 - **Task dashboard:** jump directly to the Pages preview, load repository workflows, or publish a reviewed Pages build. Publishing always requires the current preview and confirmation.
 - **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
+- **Prompt Engine page:** open `prompt-engine.html` as a separate workspace, reuse the provider-agnostic `PromptEngine` wrapper, add response instructions and context, and generate text through the Miniapps AI runtime. The page does not embed vendor API keys; generation needs the Miniapps runtime and may require sign-in or credits.
 - **Reusable Pages modules:** `src/config/virtualHost.js`, `src/lib/oscillator.js`, `src/builder/pagesServerBuilder.js`, and `src/publish/pagesPublish.js` provide safe, browser-compatible configuration, file generation, and GitHub API commits.
 - **Installable PWA:** install from a supported browser and cache the app shell for faster/offline startup. GitHub API operations require a network connection.
 

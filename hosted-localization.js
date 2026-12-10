@@ -19,6 +19,12 @@ export async function initializeHostedTranslations() {
   } catch {
     messages = {};
   }
+  try {
+    const featureResponse = await fetch(new URL('./src/i18n/pagesBuilder.json', import.meta.url), { cache: 'no-cache' });
+    if (featureResponse.ok) Object.assign(messages, flattenCatalog(await featureResponse.json()));
+  } catch {
+    // The managed locale catalog remains sufficient if this optional fallback is unavailable.
+  }
   const translate = (key, values = {}) => {
     const template = messages[key] || key;
     return template.replace(/\{([^}]+)\}/g, (match, name) => (
