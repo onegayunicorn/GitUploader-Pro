@@ -2,6 +2,7 @@ const APP_PATHS = [
   'index.html',
   'main.js',
   'devtools.js',
+  'pages-builder.js',
   'publish.js',
   'hosted-localization.js',
   'styles.css',

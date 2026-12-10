@@ -9,6 +9,7 @@ GitUploader Pro is a browser-based GitHub companion for reviewing repository sna
 - **Repository importer:** search repositories you can access, inspect the source default branch, preview its file manifest, select files, and create one commit under `vendor/owner-repo/`.
 - **Workflow-safe snapshots:** source paths stay intact, including `.github/workflows/`, but remain nested under `vendor/` so they are data in the destination repository—not active workflows.
 - **App publishing:** preview the hosted app files, confirm possible root replacements, commit the app to the configured repository, and request GitHub Pages setup.
+- **Pages Studio:** create a separate static page under `sites/name/`, configure its virtual host label and oscillator waveform/frequency/level, preview the generated page, and commit it to a selected repository. The generated tone runs in the visitor’s browser.
 - **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
 - **Installable PWA:** install from a supported browser and cache the app shell for faster/offline startup. GitHub API operations require a network connection.
 
@@ -25,6 +26,10 @@ The token is held in page memory only; this app does not save it. Disconnect or 
 ## Browser terminal boundaries
 
 The terminal is a read-only, repository-aware browser sandbox. It supports commands such as `help`, `pwd`, `cd`, `ls`, `cat`, `get`, `npm run`, and `pkg` for inspecting repository contents and scripts. It does **not** execute arbitrary shell commands, install packages, or run local Node.js builds. Use the Actions panel to dispatch a configured GitHub Actions workflow for remote builds and pipelines.
+
+## Pages Studio boundaries
+
+GitHub Pages serves static files; it is not a backend server runtime. Pages Studio writes a reviewable `index.html` and `oscillator-config.json` into the selected repository, then tries to confirm or enable Pages and provides the site URL when available. The virtual host field is metadata only—custom domains still require separate GitHub Pages and DNS configuration. Use a token with target Contents write access and Pages access if automatic setup is needed.
 
 ## Project
 

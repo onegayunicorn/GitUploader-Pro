@@ -1,6 +1,7 @@
 import { initializePublisher } from './publish.js';
 import { initializeHostedTranslations } from './hosted-localization.js';
 import { initializeDeveloperTools } from './devtools.js';
+import { initializePagesBuilder } from './pages-builder.js';
 
 document.addEventListener('DOMContentLoaded', async () => {
   const t = await initializeHostedTranslations();
@@ -455,6 +456,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   initializePublisher({ api, t, setBusy });
   initializeDeveloperTools({ api, t, isConnected: () => Boolean(token) });
+  initializePagesBuilder({ api, t, setBusy });
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     installPrompt = event;
