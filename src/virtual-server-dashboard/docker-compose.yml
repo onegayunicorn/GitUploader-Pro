@@ -1,0 +1,25 @@
+services:
+  dashboard:
+    build:
+      context: ../../
+      dockerfile: src/virtual-server-dashboard/Dockerfile
+    restart: unless-stopped
+    environment:
+      HOST: 0.0.0.0
+      PORT: 8787
+      BACKEND_TOKEN: ${BACKEND_TOKEN:?Set BACKEND_TOKEN in your shell or .env}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://127.0.0.1:8787,http://localhost:8787}
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - dashboard-config:/app/src/virtual-server-dashboard/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  dashboard-config:

@@ -162,7 +162,7 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 .repo-hub-card__top { display: flex; align-items: center; gap: 10px; }
 .repo-hub-index { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--surface-soft); color: var(--primary); font-size: 10px; font-weight: 850; }
 .repo-hub-label { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
-.repo-hub-card h3 { margin: 18px 0 5px; color: var(--text); font-size: clamp(18px, 2.5vw, 24px); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.repo-hub-card h3 { margin: 18px 0 5px; color: var(--ink); font-size: clamp(18px, 2.5vw, 24px); letter-spacing: -.045em; overflow-wrap: anywhere; }
 .repo-hub-path { margin: 0; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
 .repo-hub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .repo-hub-actions .button { min-height: 42px; }
