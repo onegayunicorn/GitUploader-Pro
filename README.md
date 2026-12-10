@@ -12,6 +12,7 @@ GitUploader Pro is a browser-based GitHub companion for reviewing repository sna
 - **Pages Studio:** create a separate static page under `sites/name/`, configure its virtual host label and oscillator waveform/frequency/level, preview the generated page, host mapping, and oscillator config, then commit them to a selected repository. The generated tone runs in the visitor’s browser.
 - **Task dashboard:** jump directly to the Pages preview, load repository workflows, or publish a reviewed Pages build. Publishing always requires the current preview and confirmation.
 - **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
+- **Node server utilities:** the dashboard links to a reference page for `src/cors.js`, `src/ip.js`, and `src/dns.js`. These CommonJS helpers use Node built-ins only; run `cd src && npm test` to check CORS, IP parsing, and DNS behavior. They are server-side utilities, not code that GitHub Pages executes.
 - **Prompt Engine page:** open `prompt-engine.html` as a separate workspace from its dashboard shortcut. Reuse `src/prompt-engine/promptEngine.js` and `src/prompt-engine/pipeline.js` for provider-agnostic generation and guided draft, summary, or action-plan workflows. Paste authorized source text or attach up to five supported text/code files (128 KB each; combined source is limited to 24,000 characters). Files are read locally and included only when you run the pipeline; private URLs are not fetched automatically. The page does not embed vendor API keys; generation needs the Miniapps AI runtime and may require sign-in or credits.
 - **Local AI Lab:** open `local-ai.html` as a separate page. It runs a tiny 2×2 dense-layer demo through WebGPU when available, with an on-device CPU fallback, inline sample weights, and responsible-use notes. Inputs never go to a model API; this teaching model is not a general-purpose AI.
 - **Virtual Device Lab:** open `virtual-device.html` for a local voltage/current/power and thermal simulator with live telemetry, pause/reset controls, a quick self-check, and reusable modules in `src/virtual-device/`. It is a simplified browser simulation, not hardware qualification or a Node.js service.
@@ -31,6 +32,10 @@ The token is held in page memory only; this app does not save it. Disconnect or 
 ## Browser terminal boundaries
 
 The terminal is a read-only, repository-aware browser sandbox. It supports commands such as `help`, `pwd`, `cd`, `ls`, `cat`, `get`, `npm run`, and `pkg` for inspecting repository contents and scripts. It does **not** execute arbitrary shell commands, install packages, or run local Node.js builds. Use the Actions panel to dispatch a configured GitHub Actions workflow for remote builds and pipelines.
+
+## Node server utilities
+
+The CORS middleware, client IP helper, and DNS resolver are isolated CommonJS modules under `src/`. Run their dependency-free checks in Node with `cd src && npm test`. Trust forwarded proxy headers only when requests come through a proxy you control, and configure explicit CORS origins for credentialed production requests. The browser app and GitHub Pages do not provide an Express server or DNS runtime; use a Node host or suitable GitHub Actions workflow for server execution.
 
 ## Pages Studio boundaries
 

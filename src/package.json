@@ -1,0 +1,8 @@
+{
+  "name": "gituploader-node-utilities",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test-node-utils.cjs"
+  }
+}

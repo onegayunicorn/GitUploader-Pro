@@ -150,7 +150,7 @@
     "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access.",
     "packageTaskTitle": "Build packages on GitHub", "packageTaskHelp": "Run a package workflow remotely in the selected repository.", "packageTaskAction": "Build packages",
     "packageTitle": "Build packages on GitHub", "packageHelp": "Find active package/build workflows that support manual runs. The build runs on GitHub Actions, not in this browser.",
-    "findPackageWorkflows": "Find package workflows", "packageWorkflowLabel": "Package workflow", "packageWorkflowEmpty": "No package workflow selected",
+    "findPackageWorkflows": "Find package workflows", "packageWorkflow": "Package workflow", "packageWorkflowLabel": "Package workflow", "packageWorkflowEmpty": "No package workflow selected",
     "choosePackageWorkflow": "Choose a package workflow", "packageInputsLabel": "Optional workflow inputs (JSON)",
     "packageInputsPlaceholder": "{ \"version\": \"1.0.0\" }", "packagePermissions": "Your token needs Actions write permission. Workflow inputs must match the selected workflow’s configuration.",
     "buildPackages": "Build packages", "searchingPackageWorkflows": "Checking active package workflows for manual-run support…",
@@ -161,6 +161,22 @@
     "packageBuildStarting": "Sending package build request to GitHub Actions…",
     "packageBuildDispatched": "Started {name} on {ref}. Check the repository Actions tab for build progress and artifacts.",
     "packageBuildFailed": "Could not start the package build. Check workflow inputs, branch, and Actions write permission."
+  },
+  "serverUtils": {
+    "homeAria": "GitUploader Pro dashboard", "navAria": "Server utilities navigation", "home": "Dashboard", "build": "GitHub package builder", "title": "Node utilities",
+    "eyebrow": "NODE-ONLY · NO EXTRA DEPENDENCIES", "heading": "Small server utilities, ready to test.",
+    "intro": "CommonJS modules for CORS policy, trusted client IP extraction, and DNS resolution. Run the included tests with Node; GitHub Pages cannot execute server code.",
+    "cardsAria": "Node utility modules", "corsTitle": "CORS middleware", "corsBody": "Allow only configured origins, handle preflight requests, and restrict wildcard origins when credentials are enabled.",
+    "ipTitle": "Client IP extraction", "ipBody": "Read forwarded addresses only when you explicitly trust the proxy, then validate candidates with Node’s net module.",
+    "dnsTitle": "DNS resolver", "dnsBody": "Return IP literals directly or resolve hostnames with all address records and an injectable resolver for testing.",
+    "sourceLink": "Open source file", "testEyebrow": "LOCAL NODE CHECKS", "testTitle": "Run the included test suite",
+    "testBody": "The tests exercise CORS allow/deny and preflight behavior, IP trust and normalization, and DNS literal/custom-resolver paths. They use Node built-ins only.",
+    "copyCommand": "Copy command", "copied": "Test command copied.", "copyFailed": "Could not copy automatically. Select the command and copy it manually.",
+    "testSource": "View test script", "packageSource": "View Node package settings", "boundaryTitle": "Where these run",
+    "boundaryBody": "The utility files are CommonJS server code. Run them in a Node.js environment or a configured GitHub Actions workflow; the static Miniapp and GitHub Pages do not provide Express, DNS, or a Node runtime.",
+    "openBuilder": "Open GitHub package builder", "footer": "Use trustProxy only behind a proxy you control, and restrict CORS origins for production.",
+    "back": "Back to dashboard", "startupFailed": "This page could not initialize. Refresh and try again.",
+    "taskTitle": "Node server utilities", "taskHelp": "Open CommonJS CORS, IP, and DNS helpers with a Node test command.", "taskAction": "Open utilities"
   },
   "prompt": {
     "navAria": "Prompt Engine navigation", "brandAria": "GitUploader Pro home", "home": "Home", "importer": "Repository importer", "navTitle": "Prompt Engine",

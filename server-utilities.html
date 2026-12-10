@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="CommonJS Node utilities for CORS, client IP extraction, and DNS lookup, with local tests.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="server-utilities.css">
+  <title>Node Server Utilities · GitUploader Pro</title>
+</head>
+<body>
+  <header class="util-header">
+    <a class="util-brand" href="./index.html" data-i18n-aria-label="serverUtils.homeAria"><span class="util-mark" aria-hidden="true">G</span><span>GitUploader <b>Pro</b></span></a>
+    <nav class="util-nav" aria-label="Server utilities navigation" data-i18n-aria-label="serverUtils.navAria">
+      <a href="./index.html" data-i18n="serverUtils.home">Dashboard</a>
+      <a href="./index.html#developer-tools" data-i18n="serverUtils.build">GitHub package builder</a>
+      <a class="is-current" href="./server-utilities.html" aria-current="page" data-i18n="serverUtils.title">Node utilities</a>
+    </nav>
+  </header>
+  <main class="util-main">
+    <section class="util-intro">
+      <p class="util-eyebrow" data-i18n="serverUtils.eyebrow">NODE-ONLY · NO EXTRA DEPENDENCIES</p>
+      <h1 data-i18n="serverUtils.heading">Small server utilities, ready to test.</h1>
+      <p data-i18n="serverUtils.intro">CommonJS modules for CORS policy, trusted client IP extraction, and DNS resolution. Run the included tests with Node; GitHub Pages cannot execute server code.</p>
+    </section>
+    <section class="util-cards" aria-label="Node utility modules" data-i18n-aria-label="serverUtils.cardsAria">
+      <article class="util-card"><span class="util-index">01</span><h2 data-i18n="serverUtils.corsTitle">CORS middleware</h2><p data-i18n="serverUtils.corsBody">Allow only configured origins, handle preflight requests, and restrict wildcard origins when credentials are enabled.</p><a href="./src/cors.js" target="_blank" rel="noopener noreferrer" data-i18n="serverUtils.sourceLink">Open source file</a></article>
+      <article class="util-card"><span class="util-index">02</span><h2 data-i18n="serverUtils.ipTitle">Client IP extraction</h2><p data-i18n="serverUtils.ipBody">Read forwarded addresses only when you explicitly trust the proxy, then validate candidates with Node’s net module.</p><a href="./src/ip.js" target="_blank" rel="noopener noreferrer" data-i18n="serverUtils.sourceLink">Open source file</a></article>
+      <article class="util-card"><span class="util-index">03</span><h2 data-i18n="serverUtils.dnsTitle">DNS resolver</h2><p data-i18n="serverUtils.dnsBody">Return IP literals directly or resolve hostnames with all address records and an injectable resolver for testing.</p><a href="./src/dns.js" target="_blank" rel="noopener noreferrer" data-i18n="serverUtils.sourceLink">Open source file</a></article>
+    </section>
+    <section class="test-panel" aria-labelledby="testTitle">
+      <div class="test-copy"><p class="util-eyebrow" data-i18n="serverUtils.testEyebrow">LOCAL NODE CHECKS</p><h2 id="testTitle" data-i18n="serverUtils.testTitle">Run the included test suite</h2><p data-i18n="serverUtils.testBody">The tests exercise CORS allow/deny and preflight behavior, IP trust and normalization, and DNS literal/custom-resolver paths. They use Node built-ins only.</p></div>
+      <div class="command-box"><code id="testCommand">cd src &amp;&amp; npm test</code><button class="util-button" id="copyCommandButton" type="button" data-i18n="serverUtils.copyCommand">Copy command</button></div>
+      <p id="copyStatus" class="copy-status" role="status" aria-live="polite" hidden></p>
+      <div class="test-links"><a href="./src/test-node-utils.cjs" target="_blank" rel="noopener noreferrer" data-i18n="serverUtils.testSource">View test script</a><a href="./src/package.json" target="_blank" rel="noopener noreferrer" data-i18n="serverUtils.packageSource">View Node package settings</a></div>
+    </section>
+    <aside class="runtime-note"><strong data-i18n="serverUtils.boundaryTitle">Where these run</strong><p data-i18n="serverUtils.boundaryBody">The utility files are CommonJS server code. Run them in a Node.js environment or a configured GitHub Actions workflow; the static Miniapp and GitHub Pages do not provide Express, DNS, or a Node runtime.</p><a href="./index.html#developer-tools" class="util-button util-primary" data-i18n="serverUtils.openBuilder">Open GitHub package builder</a></aside>
+  </main>
+  <footer class="util-footer"><span data-i18n="serverUtils.footer">Use trustProxy only behind a proxy you control, and restrict CORS origins for production.</span><a href="./index.html" data-i18n="serverUtils.back">Back to dashboard</a></footer>
+  <script type="module" src="server-utilities.js"></script>
+</body>
+</html>
