@@ -1,7 +1,7 @@
 {
   "frequency": 440,
   "amplitude": 0.15,
-  "waveform": "sawtooth",
+  "waveform": "sine",
   "siteTitle": "Oscillator playground",
   "virtualHost": "oscillator.pages.local"
 }
