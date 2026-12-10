@@ -1,5 +1,5 @@
 {
-  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app", "promptEngine": "Prompt Engine" },
+  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app", "promptEngine": "Prompt Engine", "localAI": "Local AI Lab" },
   "hero": {
     "eyebrow": "A calmer way to move code",
     "titleFirst": "Bring repositories together.", "titleSecond": "Keep every path safe.",
@@ -42,7 +42,7 @@
     "commitOnly": "Commit completed, but Pages setup needs attention.", "commitFailed": "The app could not be committed. No branch update was confirmed."
   },
   "pagesBuilder": {
-    "taskGroup": "Pages builder tasks",
+    "taskGroup": "Builder and local AI tasks",
     "previewTask": "Prepare Pages preview", "previewHelp": "Build and review static files before publishing.", "previewAction": "Open builder", "previewStarted": "Pages preview is being prepared in the Studio above.",
     "workflowTask": "Load repository workflows", "workflowHelp": "Run configured remote builds and pipelines.", "workflowAction": "Load workflows",
     "publishTask": "Publish reviewed Pages site", "publishHelp": "Requires a fresh preview and explicit confirmation.", "publishAction": "Publish site",
@@ -116,7 +116,7 @@
   },
   "closing": { "eyebrow": "LESS CHORE, MORE CLARITY", "titleFirst": "Make the next repo import", "titleSecond": "a reviewable one.", "cta": "Start an import" },
   "footer": { "copy": "Empowering developers to focus on code, not commands." },
-  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "pages": "Pages", "tools": "Tools", "readme": "README", "promptEngine": "Prompt" },
+  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "pages": "Pages", "tools": "Tools", "readme": "README", "promptEngine": "Prompt", "localAI": "Local AI" },
   "readme": {
     "eyebrow": "PROJECT README", "title": "A review-first GitHub companion.",
     "body": "GitUploader Pro helps you inspect repository snapshots, commit imports under vendor/, and launch configured Actions workflows—without pretending browser code can run a local build.",
@@ -150,7 +150,7 @@
     "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access."
   },
   "prompt": {
-    "navAria": "Prompt Engine navigation", "home": "Home", "importer": "Repository importer", "navTitle": "Prompt Engine",
+    "navAria": "Prompt Engine navigation", "brandAria": "GitUploader Pro home", "home": "Home", "importer": "Repository importer", "navTitle": "Prompt Engine",
     "eyebrow": "A REUSABLE WRITING TOOL", "title": "Prompt Engine",
     "intro": "Write an instruction, add context if you need it, and generate a clear response. Your prompt is sent only when you choose Generate.",
     "modelLabel": "Text model · DeepSeek V4 Flash Instant", "costNote": "Estimated 1 credit per run", "workspaceAria": "Prompt workspace",
@@ -167,5 +167,23 @@
     "copied": "Response copied to clipboard.", "copyFailed": "Could not copy automatically. Select the response and copy it manually.",
     "footer": "A separate workspace from the GitUploader Pro home page.",
     "startupFailed": "Prompt Engine could not start. Refresh the page and try again."
+  },
+  "localAI": {
+    "homeAria": "GitUploader Pro dashboard", "navAria": "Local AI navigation", "home": "Dashboard", "prompt": "Prompt Engine", "navTitle": "Local AI Lab",
+    "eyebrow": "ON-DEVICE COMPUTE · NO CLOUD REQUESTS", "title": "A tiny neural net, running locally.",
+    "intro": "Explore a 2-input, 2-output dense layer. WebGPU runs the calculation on your device when available; a matching CPU path keeps the demo usable elsewhere.",
+    "checking": "Checking available compute…", "workspaceAria": "Local inference workspace",
+    "inputEyebrow": "MODEL INPUT", "inputTitle": "Try two values", "inputOne": "Input x₁", "inputTwo": "Input x₂",
+    "run": "Run local inference", "sampleNote": "Sample values are prefilled: [1, 0.5]. No values leave your device.",
+    "outputEyebrow": "RESULT", "outputTitle": "Model output", "notRun": "Not run", "empty": "Run the model to see its two output values.",
+    "equation": "Each output is a weighted sum plus bias, followed by ReLU: max(value, 0).",
+    "aboutEyebrow": "ABOUT THIS MODEL", "aboutTitle": "A teaching example, not a general AI.",
+    "aboutBody": "This network has only four weights and two biases. It demonstrates local GPU compute; it cannot answer natural-language questions or solve real-world tasks.",
+    "guidelines": "Read use guidelines", "privacy": "Inference runs locally. The page makes no model-service requests.", "back": "Back to dashboard",
+    "taskTitle": "Open Local AI Lab", "taskHelp": "Try a tiny neural net on your device with no cloud inference.", "taskAction": "Open local demo",
+    "webgpuReady": "WebGPU is ready. Inference will run on your device.", "cpuReady": "WebGPU is unavailable; the local CPU demo is ready.",
+    "modelFailed": "The demo model could not be loaded. Refresh the page and try again.", "invalidInput": "Enter a finite number in both input fields.", "running": "Running the model locally…",
+    "webgpuBadge": "WebGPU", "cpuBadge": "CPU · local", "cpuFallback": "GPU setup failed; using the local CPU path.",
+    "complete": "Inference complete. Inputs and outputs stayed on this device.", "inferenceFailed": "Could not run the model. Check the input values and try again."
   }
 }

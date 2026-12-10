@@ -1,5 +1,5 @@
-const CACHE_NAME = 'gituploader-shell-v6';
-const APP_SHELL = ['./', './index.html', './prompt-engine.html', './prompt-engine.css', './prompt-engine.js', './styles.css', './src/styles/pagesBuilder.css', './main.js', './devtools.js', './pages-builder.js', './src/publish/pagesPublish.js', './src/builder/pagesServerBuilder.js', './src/config/virtualHost.js', './src/lib/oscillator.js', './publish.js', './hosted-localization.js', './locales/en.json', './src/i18n/pagesBuilder.json', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'gituploader-shell-v8';
+const APP_SHELL = ['./', './index.html', './prompt-engine.html', './prompt-engine.css', './prompt-engine.js', './local-ai.html', './local-ai.css', './local-ai.js', './src/local-ai/inference.js', './src/local-ai/kernel.wgsl', './src/local-ai/model.json', './src/local-ai/ethics.json', './styles.css', './src/styles/pagesBuilder.css', './main.js', './devtools.js', './pages-builder.js', './src/publish/pagesPublish.js', './src/builder/pagesServerBuilder.js', './src/config/virtualHost.js', './src/lib/oscillator.js', './publish.js', './hosted-localization.js', './locales/en.json', './src/i18n/pagesBuilder.json', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));

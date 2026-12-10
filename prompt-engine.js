@@ -1,6 +1,7 @@
 import { initializeHostedTranslations } from './hosted-localization.js';
 
 const TEXT_MODEL_ID = 'dc2db118-7888-466a-a8d1-bf9d96bab4b6';
+let currentTranslate = (key) => key;
 
 /** A small provider-agnostic prompt wrapper. Supply a function that returns text. */
 export class PromptEngine {
@@ -56,6 +57,7 @@ function createMiniappsGenerator() {
 
 async function startPage() {
   const t = await initializeHostedTranslations();
+  currentTranslate = t;
   const $ = (id) => document.getElementById(id);
   const form = $('promptForm');
   const promptInput = $('promptInput');
@@ -143,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   startPage().catch(() => {
     const status = document.getElementById('engineStatus');
     if (status) {
-      status.textContent = 'Prompt Engine could not start. Refresh the page and try again.';
+      status.textContent = currentTranslate('prompt.startupFailed');
       status.className = 'engine-status error';
       status.hidden = false;
     }

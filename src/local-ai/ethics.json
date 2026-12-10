@@ -1,0 +1,15 @@
+{
+  "purpose": "Demonstration of local dense-layer inference using WebGPU with a CPU fallback.",
+  "data_privacy": "Inputs are processed in this browser page and are not sent to an external model service.",
+  "limitations": [
+    "The network has only two inputs and two outputs and cannot solve general tasks.",
+    "It is a teaching example, not a production model or a natural-language assistant.",
+    "No guarantees are made about numerical stability, security, or suitability for decisions."
+  ],
+  "recommended_practices": [
+    "Clearly identify this as a tiny demonstration model.",
+    "Never use it for high-stakes medical, financial, legal, or safety decisions.",
+    "Test and review any replacement model and its data before use."
+  ],
+  "license": "MIT-style reuse is permitted; retain this disclaimer when redistributing the demo."
+}

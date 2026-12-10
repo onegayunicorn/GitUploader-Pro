@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="Run a tiny neural network locally with WebGPU, with a CPU fallback and no external AI calls.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="local-ai.css">
+  <title>Local AI Lab · GitUploader Pro</title>
+</head>
+<body>
+  <header class="lab-header">
+    <a class="lab-brand" href="./index.html" data-i18n-aria-label="localAI.homeAria"><span class="lab-mark" aria-hidden="true">G</span><span>GitUploader <b>Pro</b></span></a>
+    <nav class="lab-nav" aria-label="Local AI navigation" data-i18n-aria-label="localAI.navAria">
+      <a href="./index.html" data-i18n="localAI.home">Dashboard</a>
+      <a href="./prompt-engine.html" data-i18n="localAI.prompt">Prompt Engine</a>
+      <a class="is-current" href="./local-ai.html" aria-current="page" data-i18n="localAI.navTitle">Local AI Lab</a>
+    </nav>
+  </header>
+  <main class="lab-main">
+    <section class="lab-intro">
+      <p class="lab-eyebrow" data-i18n="localAI.eyebrow">ON-DEVICE COMPUTE · NO CLOUD REQUESTS</p>
+      <h1 data-i18n="localAI.title">A tiny neural net, running locally.</h1>
+      <p data-i18n="localAI.intro">Explore a 2-input, 2-output dense layer. WebGPU runs the calculation on your device when available; a matching CPU path keeps the demo usable elsewhere.</p>
+      <div class="runtime-pill"><span id="runtimeDot" class="runtime-dot" aria-hidden="true"></span><span id="runtimeStatus" role="status" aria-live="polite" data-i18n="localAI.checking">Checking available compute…</span></div>
+    </section>
+    <section class="lab-grid" aria-label="Local inference workspace" data-i18n-aria-label="localAI.workspaceAria">
+      <form class="input-card" id="inferenceForm">
+        <div class="card-heading"><div><p class="lab-eyebrow" data-i18n="localAI.inputEyebrow">MODEL INPUT</p><h2 data-i18n="localAI.inputTitle">Try two values</h2></div><span class="shape-tag">2 → 2</span></div>
+        <label class="lab-field"><span data-i18n="localAI.inputOne">Input x₁</span><input id="inputOne" type="number" step="any" value="1" required inputmode="decimal"></label>
+        <label class="lab-field"><span data-i18n="localAI.inputTwo">Input x₂</span><input id="inputTwo" type="number" step="any" value="0.5" required inputmode="decimal"></label>
+        <button class="lab-button" id="runButton" type="submit" data-i18n="localAI.run">Run local inference</button>
+        <p id="runStatus" class="run-status" role="status" aria-live="polite" hidden></p>
+        <p class="sample-note" data-i18n="localAI.sampleNote">Sample values are prefilled: [1, 0.5]. No values leave your device.</p>
+      </form>
+      <section class="result-card" aria-labelledby="resultTitle">
+        <div class="card-heading"><div><p class="lab-eyebrow" data-i18n="localAI.outputEyebrow">RESULT</p><h2 id="resultTitle" data-i18n="localAI.outputTitle">Model output</h2></div><span id="backendBadge" class="backend-badge" data-i18n="localAI.notRun">Not run</span></div>
+        <div id="resultEmpty" class="result-empty"><span class="result-glyph" aria-hidden="true">ƒ</span><p data-i18n="localAI.empty">Run the model to see its two output values.</p></div>
+        <div id="resultValues" class="result-values" hidden>
+          <div class="result-value"><span>y₁</span><strong id="outputOne">—</strong></div>
+          <div class="result-value"><span>y₂</span><strong id="outputTwo">—</strong></div>
+        </div>
+        <p class="equation-note" data-i18n="localAI.equation">Each output is a weighted sum plus bias, followed by ReLU: max(value, 0).</p>
+      </section>
+    </section>
+    <section class="model-note">
+      <div><p class="lab-eyebrow" data-i18n="localAI.aboutEyebrow">ABOUT THIS MODEL</p><h2 data-i18n="localAI.aboutTitle">A teaching example, not a general AI.</h2><p data-i18n="localAI.aboutBody">This network has only four weights and two biases. It demonstrates local GPU compute; it cannot answer natural-language questions or solve real-world tasks.</p></div>
+      <a class="lab-secondary" href="./src/local-ai/ethics.json" target="_blank" rel="noopener noreferrer" data-i18n="localAI.guidelines">Read use guidelines</a>
+    </section>
+  </main>
+  <footer class="lab-footer"><span data-i18n="localAI.privacy">Inference runs locally. The page makes no model-service requests.</span><a href="./index.html" data-i18n="localAI.back">Back to dashboard</a></footer>
+  <script type="module" src="local-ai.js"></script>
+</body>
+</html>

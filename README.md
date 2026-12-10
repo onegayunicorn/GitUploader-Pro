@@ -13,6 +13,7 @@ GitUploader Pro is a browser-based GitHub companion for reviewing repository sna
 - **Task dashboard:** jump directly to the Pages preview, load repository workflows, or publish a reviewed Pages build. Publishing always requires the current preview and confirmation.
 - **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
 - **Prompt Engine page:** open `prompt-engine.html` as a separate workspace, reuse the provider-agnostic `PromptEngine` wrapper, add response instructions and context, and generate text through the Miniapps AI runtime. The page does not embed vendor API keys; generation needs the Miniapps runtime and may require sign-in or credits.
+- **Local AI Lab:** open `local-ai.html` as a separate page. It runs a tiny 2×2 dense-layer demo through WebGPU when available, with an on-device CPU fallback, inline sample weights, and responsible-use notes. Inputs never go to a model API; this teaching model is not a general-purpose AI.
 - **Reusable Pages modules:** `src/config/virtualHost.js`, `src/lib/oscillator.js`, `src/builder/pagesServerBuilder.js`, and `src/publish/pagesPublish.js` provide safe, browser-compatible configuration, file generation, and GitHub API commits.
 - **Installable PWA:** install from a supported browser and cache the app shell for faster/offline startup. GitHub API operations require a network connection.
 
