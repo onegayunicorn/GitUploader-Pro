@@ -1,2 +1,35 @@
-# GitUploader-Pro
-GitUploader Pro
+# GitUploader Pro
+
+> **Developer tools · GitHub repository importer · PWA**
+>
+> Preview first. Commit with confidence. Keep imported files safely namespaced.
+
+GitUploader Pro is a browser-based GitHub companion for reviewing repository snapshots, committing selected files under `vendor/`, and publishing the hosted app to GitHub Pages.
+
+- **Repository importer:** search repositories you can access, inspect the source default branch, preview its file manifest, select files, and create one commit under `vendor/owner-repo/`.
+- **Workflow-safe snapshots:** source paths stay intact, including `.github/workflows/`, but remain nested under `vendor/` so they are data in the destination repository—not active workflows.
+- **App publishing:** preview the hosted app files, confirm possible root replacements, commit the app to the configured repository, and request GitHub Pages setup.
+- **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
+- **Installable PWA:** install from a supported browser and cache the app shell for faster/offline startup. GitHub API operations require a network connection.
+
+## Use the hosted app
+
+1. Open the GitHub Pages app and connect with a fine-grained personal access token.
+2. Grant only the repository permissions needed for your task: source contents read, destination contents read/write, and Actions read/write when using workflow tools. Pages setup may require Pages write permission.
+3. Search and select a source repository.
+4. Set the target repository, preview the default branch manifest, review paths and selections, then commit.
+5. For app publishing, use the separate publish panel and review its file list before confirming.
+
+The token is held in page memory only; this app does not save it. Disconnect or close the tab to clear the in-page session.
+
+## Browser terminal boundaries
+
+The terminal is a read-only, repository-aware browser sandbox. It supports commands such as `help`, `pwd`, `cd`, `ls`, `cat`, `get`, `npm run`, and `pkg` for inspecting repository contents and scripts. It does **not** execute arbitrary shell commands, install packages, or run local Node.js builds. Use the Actions panel to dispatch a configured GitHub Actions workflow for remote builds and pipelines.
+
+## Project
+
+- GitHub: [onegayunicorn](https://github.com/onegayunicorn)
+- Repository: [GitUploader-Pro](https://github.com/onegayunicorn/GitUploader-Pro)
+- Web app: [GitHub Pages](https://onegayunicorn.github.io/GitUploader-Pro/)
+
+This PWA is not a native desktop binary. Native filesystem access, OS keychain integration, and local build execution require a separately built and security-reviewed desktop shell.

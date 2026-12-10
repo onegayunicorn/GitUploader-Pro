@@ -1,0 +1,569 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head><link rel="preload" href="_miniapp/i18n/manifest.json" as="fetch" type="application/json" crossorigin="anonymous">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="Import GitHub repository snapshots safely into a vendor folder, preview every path, and commit with confidence.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>GitUploader Pro — GitHub repository importer</title>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="GitUploader Pro home"><span class="brand-mark" aria-hidden="true">G</span><span>GitUploader <b>Pro</b></span></a>
+    <nav aria-label="Main navigation">
+      <a href="#features" data-i18n="nav.features">Features</a>
+      <a href="#importer" data-i18n="nav.importer">Repository importer</a>
+      <a href="#platform" data-i18n="nav.platform">Platform</a>
+    </nav>
+    <button class="button button-small button-outline" id="installButton" type="button" data-i18n="nav.install">Install app</button>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span><span data-i18n="hero.eyebrow">A calmer way to move code</span></p>
+        <a class="github-tag" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile: onegayunicorn" data-i18n-aria-label="hero.profileAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.1c-3.1.67-3.76-1.31-3.76-1.31-.5-1.28-1.24-1.62-1.24-1.62-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.78 2.06 3.8 1.46.1-.72.39-1.22.7-1.5-2.48-.28-5.08-1.24-5.08-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.1-2.96 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.43 3.04-1.14 3.04-1.14.61 1.54.23 2.68.12 2.96.71.78 1.14 1.78 1.14 3.01 0 4.29-2.6 5.23-5.09 5.5.4.34.75 1.02.75 2.07v3.06c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"></path></svg><span data-i18n="hero.profileTag">Developer tools · @onegayunicorn</span></a>
+        <h1><span data-i18n="hero.titleFirst">Bring repositories together.</span><br><em data-i18n="hero.titleSecond">Keep every path safe.</em></h1>
+        <p class="hero-lede" data-i18n="hero.subtitle">Preview a repository’s default branch, then commit a namespaced snapshot into your project — workflow files included, safely nested under vendor/.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#importer"><span data-i18n="hero.cta">Open repository importer</span><span aria-hidden="true">↘</span></a><a class="text-link" href="#features" data-i18n="hero.secondary">Explore the toolkit</a></div>
+        <div class="trust-line"><span class="shield" aria-hidden="true">✓</span><span data-i18n="hero.trust">Your token stays in this tab and is never saved.</span></div>
+      </div>
+      <div class="hero-art" aria-label="A repository snapshot safely nested inside a vendor folder">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="folder folder-back"><span>vendor/</span></div>
+        <div class="repo-card"><div class="repo-card-top"><span class="repo-icon">⌘</span><span class="repo-label">SNAPSHOT READY</span><span class="repo-status"></span></div><div class="repo-name">acme / design-kit</div><div class="repo-branch">↳ main · 24 files</div><div class="repo-rule"></div><div class="repo-file"><span>▤</span> src/tokens.css <b>100644</b></div><div class="repo-file"><span>▤</span> .github/workflows/ci.yml <b>nested</b></div><div class="repo-file"><span>▤</span> README.md <b>100644</b></div><div class="safe-stamp">REVIEW FIRST <span>✓</span></div></div>
+        <div class="art-caption"><span class="caption-dot"></span><span data-i18n="hero.artCaption">Workflow files stay data, not automation.</span></div>
+      </div>
+    </section>
+
+    <section class="proof-strip"><div class="wrap proof-inner"><span data-i18n="proof.label">BUILT FOR THOUGHTFUL REPOSITORY WORK</span><span>PREVIEW <b>→</b> REVIEW <b>→</b> COMMIT</span><span class="proof-safe"><i></i><span data-i18n="proof.safe">Safe by namespace</span></span></div></section>
+
+    <section class="section wrap" id="features">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="features.eyebrow">THE WORKFLOW, REIMAGINED</p><h2><span data-i18n="features.titleFirst">The useful parts of Git,</span><br><span data-i18n="features.titleSecond">without the busywork.</span></h2></div><p data-i18n="features.intro">Bring code in with a clear view of what changes, where it lands, and how to review it.</p></div>
+      <div class="feature-grid">
+        <article class="feature-card feature-featured"><span class="feature-icon icon-import" aria-hidden="true">↓</span><p class="feature-kicker" data-i18n="features.import.kicker">01 / IMPORT</p><h3 data-i18n="features.import.title">A snapshot you can inspect</h3><p data-i18n="features.import.body">Read the source default branch, preview its complete file manifest, choose what to include, and keep original paths intact beneath vendor/owner-repo/.</p><span class="feature-arrow" aria-hidden="true">↗</span></article>
+        <article class="feature-card"><span class="feature-icon icon-commit" aria-hidden="true">⌁</span><p class="feature-kicker" data-i18n="features.commit.kicker">02 / COMMIT</p><h3 data-i18n="features.commit.title">One considered commit</h3><p data-i18n="features.commit.body">Create a single commit on the target branch with a message you choose. Existing files at the destination are replaced in that snapshot.</p></article>
+        <article class="feature-card"><span class="feature-icon icon-safe" aria-hidden="true">✓</span><p class="feature-kicker" data-i18n="features.safe.kicker">03 / SAFE DEFAULTS</p><h3 data-i18n="features.safe.title">Nested, never run</h3><p data-i18n="features.safe.body">Even .github/workflows files stay underneath vendor/, where GitHub Actions won’t treat them as repository workflows.</p></article>
+        <article class="feature-card"><span class="feature-icon icon-auth" aria-hidden="true">◎</span><p class="feature-kicker" data-i18n="features.auth.kicker">04 / AUTH</p><h3 data-i18n="features.auth.title">You stay in control</h3><p data-i18n="features.auth.body">Use a fine-grained GitHub token with source read access and target contents write access. It lives in memory only.</p></article>
+      </div>
+    </section>
+
+    <section class="import-section" id="importer">
+      <div class="wrap import-wrap">
+        <div class="section-heading import-heading"><div><p class="eyebrow" data-i18n="import.eyebrow">REPOSITORY SNAPSHOT</p><h2 data-i18n="import.title">Import with eyes open.</h2></div><p data-i18n="import.intro">Sign in with a token, find a source repo, review the manifest, then commit its snapshot to a target.</p></div>
+        <div class="import-shell">
+          <div class="step-rail" aria-label="Import steps"><div class="step active" data-step="1"><span>01</span><b data-i18n="steps.connect">Connect</b></div><div class="step" data-step="2"><span>02</span><b data-i18n="steps.source">Choose source</b></div><div class="step" data-step="3"><span>03</span><b data-i18n="steps.review">Review manifest</b></div><div class="step" data-step="4"><span>04</span><b data-i18n="steps.commit">Commit snapshot</b></div></div>
+          <div class="import-content">
+            <section class="panel-block" aria-labelledby="connectTitle"><div class="panel-title"><span class="step-number">01</span><div><h3 id="connectTitle" data-i18n="connect.title">Connect to GitHub</h3><p data-i18n="connect.help">Token is used for this session only. Never paste a token into a shared device.</p></div><span class="connection-state" id="connectionState" data-i18n="connect.disconnected">Not connected</span></div>
+              <form id="authForm" class="auth-form"><label class="field grow"><span data-i18n="connect.tokenLabel">Personal access token</span><input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_…" required="" data-i18n-placeholder="connect.tokenPlaceholder"><small data-i18n="connect.tokenHint">Fine-grained token: source Contents read; target Contents read/write and Pages write.</small></label><button class="button button-dark" id="connectButton" type="submit"><span data-i18n="connect.button">Connect</span></button><button class="button button-quiet" id="disconnectButton" type="button" hidden="" data-i18n="connect.disconnect">Disconnect</button></form>
+            </section>
+            <section class="publish-panel" aria-labelledby="publishTitle">
+              <div class="publish-heading"><div><p class="publish-kicker" data-i18n="publish.kicker">PUBLISH THIS APP</p><h3 id="publishTitle" data-i18n="publish.title">Push GitUploader Pro to GitHub Pages</h3><p data-i18n="publish.intro">Preview the files served by this hosted app, then create a separate commit in the GitUploader-Pro repository and launch the Pages site.</p></div><span class="publish-mark" aria-hidden="true">↗</span></div>
+              <div class="publish-repo"><span data-i18n="publish.destination">Destination repository</span><a href="https://github.com/onegayunicorn/GitUploader-Pro" target="_blank" rel="noopener noreferrer">onegayunicorn/GitUploader-Pro</a></div>
+              <p class="publish-note" data-i18n="publish.overwriteNote">This publishes the files available from the current hosted app. Matching files at the repository root may be replaced; your changes are committed on the default branch.</p>
+              <div class="publish-actions"><button class="button button-outline" id="publishPreviewButton" type="button"><span data-i18n="publish.preview">Preview app files</span></button><button class="button button-primary" id="publishCommitButton" type="button" disabled=""><span data-i18n="publish.commit">Commit app &amp; set up Pages</span></button></div>
+              <div id="publishFileStatus" class="inline-status" role="status" aria-live="polite" hidden=""></div>
+              <div id="publishFileList" class="publish-file-list" role="list" hidden=""></div>
+              <label class="publish-confirm" id="publishConfirmRow" hidden=""><input id="publishConfirm" type="checkbox"><span data-i18n="publish.confirm">I reviewed the file list and understand matching files in the target may be replaced.</span></label>
+              <div id="publishResult" class="publish-result" role="status" aria-live="polite" hidden=""><span id="publishResultText"></span><a id="pagesLaunchLink" href="https://onegayunicorn.github.io/GitUploader-Pro/" target="_blank" rel="noopener noreferrer" data-i18n="publish.launch">Open GitHub Pages</a></div>
+            </section>
+            <section class="panel-block" aria-labelledby="sourceTitle"><div class="panel-title"><span class="step-number">02</span><div><h3 id="sourceTitle" data-i18n="source.title">Choose a source repository</h3><p data-i18n="source.help">Search repositories available to your connected account.</p></div></div>
+              <form id="searchForm" class="search-form"><label class="field grow"><span data-i18n="source.searchLabel">Repository search</span><input id="searchInput" type="search" placeholder="e.g. design-system" minlength="2" required="" data-i18n-placeholder="source.searchPlaceholder"></label><button class="button button-outline" type="submit" id="searchButton"><span data-i18n="source.searchButton">Search repos</span></button></form>
+              <div id="searchStatus" class="inline-status" role="status" aria-live="polite" hidden=""></div><div id="repoResults" class="repo-results" hidden=""></div>
+              <div class="selected-source" id="selectedSource" hidden=""><span class="selected-check" aria-hidden="true">✓</span><div><span class="micro-label" data-i18n="source.selectedLabel">SELECTED SOURCE</span><strong id="selectedRepoName"></strong><span id="selectedRepoMeta"></span></div><button class="text-button" id="clearSourceButton" type="button" data-i18n="source.change">Change</button></div>
+            </section>
+            <section class="panel-block" aria-labelledby="targetTitle"><div class="panel-title"><span class="step-number">03</span><div><h3 id="targetTitle" data-i18n="target.title">Set your destination</h3><p data-i18n="target.help">The source snapshot goes into a unique vendor namespace.</p></div></div>
+              <div class="target-grid"><label class="field"><span data-i18n="target.repoLabel">Target repository</span><input id="targetRepoInput" type="text" placeholder="owner/repository" autocomplete="off" data-i18n-placeholder="target.repoPlaceholder"></label><label class="field"><span data-i18n="target.branchLabel">Target branch (blank uses default)</span><input id="targetBranchInput" type="text" autocomplete="off" data-i18n-placeholder="target.branchPlaceholder" placeholder="Use repository default"></label></div>
+              <div class="namespace-note"><span aria-hidden="true">↳</span><span data-i18n="target.namespacePrefix">Snapshot path</span><code id="namespacePreview">vendor/{owner}-{repo}/</code><span class="namespace-safe" data-i18n="target.safe">workflow-safe</span></div>
+              <button class="button button-primary" id="previewButton" type="button" disabled=""><span data-i18n="target.preview">Read default branch &amp; preview files</span><span aria-hidden="true">→</span></button>
+            </section>
+            <section class="manifest-panel" id="manifestPanel" hidden="" aria-labelledby="manifestTitle"><div class="manifest-header"><div><div class="manifest-title-row"><span class="step-number">04</span><h3 id="manifestTitle" data-i18n="manifest.title">Review the file manifest</h3></div><p id="manifestSummary"></p></div><button class="button button-quiet" id="clearManifestButton" type="button" data-i18n="manifest.clear">Clear preview</button></div>
+              <div class="manifest-toolbar"><label class="check-all"><input id="selectAllFiles" type="checkbox" checked=""><span data-i18n="manifest.selectAll">Select all files</span></label><span id="selectionCount" class="selection-count"></span><span id="destinationPath" class="destination-path"></span></div>
+              <div id="manifestList" class="manifest-list" role="list"></div>
+              <div class="commit-box"><label class="field grow"><span data-i18n="manifest.commitLabel">Commit message</span><input id="commitMessageInput" type="text" value="Vendor repository snapshot" maxlength="200" data-i18n-placeholder="manifest.commitPlaceholder" placeholder="Describe this snapshot"></label><button class="button button-dark" id="commitButton" type="button" disabled=""><span data-i18n="manifest.commitButton">Commit snapshot</span></button></div>
+            </section>
+            <div id="appStatus" class="app-status" role="status" aria-live="polite" hidden=""></div>
+            <div class="safety-note"><span class="safety-icon" aria-hidden="true">i</span><p data-i18n="import.safety">This tool creates a Git commit through GitHub’s API. Review the destination branch and the manifest before committing. Existing files at matching vendor paths are replaced. No workflow is triggered by files nested under vendor/.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section devtools-section wrap" id="developer-tools" aria-labelledby="devtoolsTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="devtools.eyebrow">DEVELOPER TOOLKIT</p><h2 id="devtoolsTitle" data-i18n="devtools.title">Inspect locally. Run remotely.</h2></div><p data-i18n="devtools.intro">Browse repository files in a constrained browser sandbox, then dispatch configured builds and pipelines through GitHub Actions.</p></div>
+      <div class="tools-grid">
+        <section class="tool-card" aria-labelledby="workflowTitle"><div class="tool-card-heading"><div><p class="platform-label" data-i18n="devtools.workflowLabel">REMOTE PIPELINES</p><h3 id="workflowTitle" data-i18n="devtools.workflowTitle">GitHub Actions</h3></div><span class="tool-mark" aria-hidden="true">01</span></div><p class="tool-copy" data-i18n="devtools.workflowHelp">Uses the target repository above. Load its workflows, choose one, and dispatch it on the selected branch (or its default branch).</p><button class="button button-outline" id="loadWorkflowsButton" type="button"><span data-i18n="devtools.loadWorkflows">Load workflows</span></button><div id="workflowStatus" class="tool-status" role="status" aria-live="polite" hidden=""></div><div id="workflowList" class="workflow-list" role="list" hidden=""></div></section>
+        <section class="tool-card terminal-card" aria-labelledby="terminalTitle"><div class="tool-card-heading"><div><p class="platform-label" data-i18n="devtools.terminalLabel">READ-ONLY BROWSER SANDBOX</p><h3 id="terminalTitle" data-i18n="devtools.terminalTitle">Repository terminal</h3></div><button class="button button-quiet button-small" id="terminalClearButton" type="button" data-i18n="devtools.clearTerminal">Clear</button></div><p class="tool-copy" data-i18n="devtools.terminalHelp">Commands inspect the target repo selected above. No arbitrary shell, package install, or local build execution.</p><pre class="terminal-output" id="terminalOutput" role="log" aria-live="polite"></pre><form id="terminalForm" class="terminal-form"><label class="sr-only" for="terminalInput" data-i18n="devtools.commandLabel">Terminal command</label><span class="terminal-prompt" aria-hidden="true">›</span><input id="terminalInput" type="text" autocomplete="off" spellcheck="false" placeholder="help · ls · cat package.json · npm run" data-i18n-placeholder="devtools.commandPlaceholder"><button class="terminal-submit" type="submit" data-i18n="devtools.runCommand">Run</button></form><p class="terminal-footnote" data-i18n="devtools.terminalFootnote">npm and pkg list scripts only. Use GitHub Actions above to run remote builds and workflows.</p></section>
+      </div>
+    </section>
+
+    <section class="section platform-section wrap" id="platform"><div class="section-heading"><div><p class="eyebrow" data-i18n="platform.eyebrow">MADE FOR YOUR SETUP</p><h2><span data-i18n="platform.titleFirst">A lightweight companion.</span><br><span data-i18n="platform.titleSecond">At your desk or on the go.</span></h2></div><p data-i18n="platform.intro">Use the web app as an installable PWA today. Native desktop workflows can extend the same review-first approach.</p></div>
+      <div class="platform-grid"><article class="platform-card"><span class="platform-label" data-i18n="platform.web.label">WEB APP · AVAILABLE HERE</span><h3 data-i18n="platform.web.title">Installable PWA</h3><p data-i18n="platform.web.body">Add to your home screen or desktop, with a cached app shell for quick offline loading. GitHub operations still need a connection.</p><ul><li data-i18n="platform.web.point1">Responsive, touch-friendly layout</li><li data-i18n="platform.web.point2">Session-only token handling</li><li data-i18n="platform.web.point3">Offline shell; no cached API data</li></ul></article><article class="platform-card platform-dark"><span class="platform-label" data-i18n="platform.native.label">DESKTOP · EXTENSION PATH</span><h3 data-i18n="platform.native.title">Native app capabilities</h3><p data-i18n="platform.native.body">A future Electron/Tauri shell can add local folder access, system keychain storage, file watchers, and build integrations—with explicit permission prompts.</p><ul><li data-i18n="platform.native.point1">Local folder &amp; ZIP import</li><li data-i18n="platform.native.point2">OS keychain &amp; secure sign-in</li><li data-i18n="platform.native.point3">Build logs and sync review</li></ul><span class="coming-soon" data-i18n="platform.native.note">Native features require a signed desktop build.</span></article></div>
+    </section>
+    <section class="section readme-section wrap" id="readme" aria-labelledby="readmeTitle"><div class="readme-card"><div><p class="eyebrow" data-i18n="readme.eyebrow">PROJECT README</p><h2 id="readmeTitle" data-i18n="readme.title">A review-first GitHub companion.</h2><p data-i18n="readme.body">GitUploader Pro helps you inspect repository snapshots, commit imports under vendor/, and launch configured Actions workflows—without pretending browser code can run a local build.</p><div class="readme-tags"><span data-i18n="readme.tag1">Developer tools</span><span data-i18n="readme.tag2">GitHub importer</span><span data-i18n="readme.tag3">Installable PWA</span></div></div><div class="readme-actions"><a class="button button-primary" href="./README.md" target="_blank" rel="noopener noreferrer"><span data-i18n="readme.open">Read README.md</span><span aria-hidden="true">↗</span></a><a class="text-link" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer"><span data-i18n="readme.profile">GitHub profile</span><span aria-hidden="true"> ↗</span></a></div></div></section>
+    <section class="closing-cta"><div class="wrap closing-inner"><div><p class="eyebrow" data-i18n="closing.eyebrow">LESS CHORE, MORE CLARITY</p><h2><span data-i18n="closing.titleFirst">Make the next repo import</span><br><span data-i18n="closing.titleSecond">a reviewable one.</span></h2></div><a href="#importer" class="button button-light"><span data-i18n="closing.cta">Start an import</span><span aria-hidden="true">↗</span></a></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">G</span><span>GitUploader <b>Pro</b></span></a><p data-i18n="footer.copy">Empowering developers to focus on code, not commands.</p><a class="footer-profile" href="https://github.com/onegayunicorn" target="_blank" rel="noopener noreferrer">@onegayunicorn <span aria-hidden="true">↗</span></a><span>© 2026 GitUploader Pro</span></footer>
+  <nav class="bottom-nav" aria-label="Page sections" data-i18n-aria-label="bottom.aria"><a href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"></path></svg><span data-i18n="bottom.home">Home</span></a><a href="#importer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v5m0 0a3 3 0 1 0 0 6m0-6h10m0 0V4m0 5v10"></path></svg><span data-i18n="bottom.importer">Import</span></a><a href="#developer-tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6 4 4m-2-6 4 4-9 9-5 1 1-5zM4 20h16"></path></svg><span data-i18n="bottom.tools">Tools</span></a><a href="#readme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22zm0 0V22"></path></svg><span data-i18n="bottom.readme">README</span></a></nav>
+  
+<script>
+(function() {
+  'use strict';
+
+  // Prevent double-initialization
+  if (window.__miniappPreviewInstrumented) return;
+  window.__miniappPreviewInstrumented = true;
+
+  var MAX_MESSAGE_LENGTH = 2000;
+  var MAX_MESSAGES_PER_ENTRY = 10;
+  var MAX_BUFFER_ENTRIES = 500;
+
+  function generateSessionId() {
+    try {
+      if (window.crypto && window.crypto.getRandomValues) {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        var hex = '';
+        for (var i = 0; i < bytes.length; i++) {
+          var h = bytes[i].toString(16);
+          if (h.length === 1) h = '0' + h;
+          hex += h;
+        }
+        return hex;
+      }
+    } catch (e) {}
+    return String(Date.now()) + '-' + Math.random().toString(16).slice(2);
+  }
+
+  var sessionId = generateSessionId();
+  var seq = 0;
+  var buffer = [];
+  // Set when signalReady() fires; null until then. Ships in the backlog
+  // snapshot so the builder can tell a booted app from a dead shell.
+  var readyAt = null;
+
+  // Boot snapshot computed at backlog-request time: visible text volume and
+  // interactive element count are the hardened boot criteria (an app with a
+  // silent console but ~0 text and 0 interactive elements is a broken shell).
+  function computeSnapshot() {
+    try {
+      return {
+        bodyTextChars: (document.body ? document.body.innerText.trim().length : 0),
+        interactiveCount: document.querySelectorAll('button, a[href], input, select, textarea, [role="button"]').length,
+        readyAt: readyAt
+      };
+    } catch (e) {
+      return { bodyTextChars: 0, interactiveCount: 0, readyAt: readyAt };
+    }
+  }
+
+  function clampBuffer() {
+    if (buffer.length > MAX_BUFFER_ENTRIES) {
+      buffer.splice(0, buffer.length - MAX_BUFFER_ENTRIES);
+    }
+  }
+
+  // Helper to safely stringify and truncate messages
+  function safeStringify(val) {
+    if (val === null) return 'null';
+    if (val === undefined) return 'undefined';
+    if (typeof val === 'string') {
+      return val.length > MAX_MESSAGE_LENGTH
+        ? val.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : val;
+    }
+    if (typeof val === 'number' || typeof val === 'boolean') {
+      return String(val);
+    }
+    if (val instanceof Error) {
+      return val.stack || val.message || String(val);
+    }
+    try {
+      var str = JSON.stringify(val, null, 2);
+      return str.length > MAX_MESSAGE_LENGTH
+        ? str.slice(0, MAX_MESSAGE_LENGTH) + '...'
+        : str;
+    } catch (e) {
+      try {
+        return String(val);
+      } catch (e2) {
+        return '[Unserializable]';
+      }
+    }
+  }
+
+  function postToParent(payload, targetOrigin) {
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage(payload, targetOrigin || '*');
+    } catch (e) {
+      // Silently ignore postMessage errors
+    }
+  }
+
+  function record(level, messages, meta) {
+    seq += 1;
+    var entry = {
+      type: 'miniapp-console',
+      sessionId: sessionId,
+      seq: seq,
+      level: level,
+      messages: messages,
+      ts: Date.now()
+    };
+    if (meta && typeof meta === 'object') {
+      entry.meta = meta;
+    }
+    buffer.push(entry);
+    clampBuffer();
+    postToParent(entry, '*');
+  }
+
+  function recordArgs(level, args, meta) {
+    var messages = [];
+    var len = Math.min(args.length, MAX_MESSAGES_PER_ENTRY);
+    for (var i = 0; i < len; i++) {
+      messages.push(safeStringify(args[i]));
+    }
+    if (args.length > MAX_MESSAGES_PER_ENTRY) {
+      messages.push('... and ' + (args.length - MAX_MESSAGES_PER_ENTRY) + ' more');
+    }
+    record(level, messages, meta);
+  }
+
+  // Save original console methods
+  var origLog = console.log;
+  var origWarn = console.warn;
+  var origError = console.error;
+
+  // Override console methods
+  console.log = function() {
+    recordArgs('log', arguments);
+    return origLog.apply(console, arguments);
+  };
+
+  console.warn = function() {
+    recordArgs('warn', arguments);
+    return origWarn.apply(console, arguments);
+  };
+
+  console.error = function() {
+    recordArgs('error', arguments);
+    return origError.apply(console, arguments);
+  };
+
+  function formatResourceTarget(target) {
+    try {
+      if (!target) return null;
+      var tag = (target.tagName || '').toString().toLowerCase();
+      var url = '';
+      if (tag === 'script') url = target.src || '';
+      else if (tag === 'link') url = target.href || '';
+      else if (tag === 'img') url = target.src || '';
+      else if (tag === 'audio' || tag === 'video') url = target.src || '';
+      else url = target.src || target.href || '';
+      return { tag: tag || 'unknown', url: url || '' };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function onCaptureError(event) {
+    try {
+      // Resource load errors: event.target is the element that failed to load.
+      if (event && event.target && event.target !== window) {
+        var info = formatResourceTarget(event.target);
+        if (info) {
+          record(
+            'error',
+            ['Resource failed to load: ' + info.tag + ' ' + info.url],
+            { kind: 'resource-error', tag: info.tag, url: info.url }
+          );
+          return;
+        }
+      }
+
+      // Some browsers also deliver ErrorEvent objects here.
+      if (event && typeof event.message === 'string') {
+        var message = event.message || 'Unknown error';
+        var source = event.filename || '';
+        var line = event.lineno || 0;
+        var col = event.colno || 0;
+        var stack = event.error && event.error.stack ? event.error.stack : '';
+
+        var errorMsg = message;
+        if (source) {
+          errorMsg += ' at ' + source;
+          if (line) {
+            errorMsg += ':' + line;
+            if (col) errorMsg += ':' + col;
+          }
+        }
+        if (stack && errorMsg.indexOf(stack) === -1) {
+          errorMsg += '\n' + stack;
+        }
+
+        record('error', [errorMsg], {
+          kind: 'js-error-event',
+          filename: source,
+          lineno: line,
+          colno: col
+        });
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+
+  // Capture resource load errors (and some JS errors) in capture phase.
+  window.addEventListener('error', onCaptureError, true);
+
+  // Capture unhandled promise rejections
+  window.addEventListener('unhandledrejection', function(event) {
+    var reason = event.reason;
+    var message = 'Unhandled Promise Rejection: ';
+
+    if (reason instanceof Error) {
+      message += reason.stack || reason.message || String(reason);
+    } else {
+      message += safeStringify(reason);
+    }
+
+    record('error', [message], { kind: 'unhandledrejection' });
+  });
+
+  // Capture CSP violations when supported (JS-only)
+  try {
+    document.addEventListener('securitypolicyviolation', function(event) {
+      try {
+        var violated = event.violatedDirective || event.effectiveDirective || '';
+        var blocked = event.blockedURI || '';
+        var srcFile = event.sourceFile || '';
+        var line = event.lineNumber || 0;
+        var col = event.columnNumber || 0;
+        var sample = event.sample || '';
+        var msg = 'CSP Violation: ' + violated;
+        if (blocked) msg += ' blocked=' + blocked;
+        if (srcFile) {
+          msg += ' at ' + srcFile;
+          if (line) {
+            msg += ':' + line;
+            if (col) msg += ':' + col;
+          }
+        }
+        if (sample) msg += ' sample=' + sample;
+
+        record('error', [msg], {
+          kind: 'csp-violation',
+          violatedDirective: violated,
+          blockedURI: blocked,
+          sourceFile: srcFile,
+          lineNumber: line,
+          columnNumber: col,
+          disposition: event.disposition || ''
+        });
+      } catch (e) {}
+    });
+  } catch (e) {}
+
+  // Worker / SharedWorker error capture (best-effort)
+  function attachWorkerListeners(workerLike, scriptUrl, workerKind) {
+    if (!workerLike || !workerLike.addEventListener) return;
+    try {
+      workerLike.addEventListener('error', function(ev) {
+        try {
+          var msg = ev && ev.message ? String(ev.message) : 'Worker error';
+          var file = ev && ev.filename ? String(ev.filename) : '';
+          var line = ev && ev.lineno ? Number(ev.lineno) : 0;
+          var col = ev && ev.colno ? Number(ev.colno) : 0;
+          var stack = ev && ev.error && ev.error.stack ? String(ev.error.stack) : '';
+
+          var combined = msg;
+          if (file) {
+            combined += ' at ' + file;
+            if (line) {
+              combined += ':' + line;
+              if (col) combined += ':' + col;
+            }
+          }
+          if (stack && combined.indexOf(stack) === -1) {
+            combined += '\n' + stack;
+          }
+
+          record('error', [combined], {
+            kind: 'worker-error',
+            workerKind: workerKind,
+            scriptUrl: scriptUrl || ''
+          });
+        } catch (e) {}
+      });
+
+      workerLike.addEventListener('messageerror', function() {
+        record('error', ['Worker messageerror'], {
+          kind: 'worker-messageerror',
+          workerKind: workerKind,
+          scriptUrl: scriptUrl || ''
+        });
+      });
+    } catch (e) {}
+  }
+
+  var patchedWorkers = { worker: false, sharedworker: false };
+
+  function patchWorkerConstructor(name) {
+    try {
+      if (name === 'Worker' && patchedWorkers.worker) return;
+      if (name === 'SharedWorker' && patchedWorkers.sharedworker) return;
+
+      var Original = window[name];
+      if (typeof Original !== 'function') return;
+
+      function Patched(scriptURL, options) {
+        var instance = new Original(scriptURL, options);
+        try {
+          if (name === 'SharedWorker') {
+            attachWorkerListeners(instance, scriptURL, 'sharedworker');
+            if (instance.port) {
+              attachWorkerListeners(instance.port, scriptURL, 'sharedworker-port');
+            }
+          } else {
+            attachWorkerListeners(instance, scriptURL, 'worker');
+          }
+        } catch (e) {}
+        return instance;
+      }
+
+      Patched.prototype = Original.prototype;
+      try {
+        Object.setPrototypeOf(Patched, Original);
+      } catch (e) {}
+
+      window[name] = Patched;
+
+      if (name === 'Worker') patchedWorkers.worker = true;
+      if (name === 'SharedWorker') patchedWorkers.sharedworker = true;
+    } catch (e) {}
+  }
+
+  patchWorkerConstructor('Worker');
+  patchWorkerConstructor('SharedWorker');
+
+  // Handle screenshot requests from parent
+  var html2canvasPromise = null;
+
+  function ensureHtml2Canvas() {
+    if (typeof html2canvas === 'function') {
+      return Promise.resolve(html2canvas);
+    }
+    if (html2canvasPromise) return html2canvasPromise;
+
+    html2canvasPromise = new Promise(function(resolve, reject) {
+      try {
+        var script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+        script.async = true;
+        script.onload = function() {
+          if (typeof html2canvas === 'function') {
+            resolve(html2canvas);
+          } else {
+            reject(new Error('html2canvas loaded but not available'));
+          }
+        };
+        script.onerror = function() {
+          reject(new Error('Failed to load html2canvas'));
+        };
+        (document.head || document.documentElement || document.body).appendChild(script);
+      } catch (e) {
+        reject(e);
+      }
+    });
+
+    return html2canvasPromise;
+  }
+
+  window.addEventListener('message', function(event) {
+    // Only respond to parent window
+    if (event.source !== window.parent) return;
+
+    if (event.data && event.data.type === 'miniapp-parent-request-backlog') {
+      try {
+        postToParent({
+          type: 'miniapp-console-backlog',
+          sessionId: sessionId,
+          lastSeq: seq,
+          entries: buffer.slice(0),
+          snapshot: computeSnapshot(),
+          ts: Date.now()
+        }, event.origin || '*');
+      } catch (e) {}
+      return;
+    }
+
+    if (!event.data || event.data.type !== 'request-miniapp-screenshot') return;
+
+    // Check if html2canvas is available
+    // Capture screenshot
+    ensureHtml2Canvas()
+      .then(function() {
+        return html2canvas(document.body, {
+          useCORS: true,
+          allowTaint: true,
+          scale: window.devicePixelRatio || 1,
+          logging: false,
+          backgroundColor: null
+        });
+      })
+      .then(function(canvas) {
+        var dataUrl = canvas.toDataURL('image/png');
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot',
+            imageDataUrl: dataUrl,
+            ts: Date.now()
+          }, event.origin || '*');
+        } catch (e) {
+          try {
+            event.source.postMessage({
+              type: 'miniapp-screenshot-error',
+              error: 'Failed to send screenshot: ' + String(e)
+            }, event.origin || '*');
+          } catch (e2) {}
+        }
+      })
+      .catch(function(err) {
+        try {
+          event.source.postMessage({
+            type: 'miniapp-screenshot-error',
+            error: String(err)
+          }, event.origin || '*');
+        } catch (e) {}
+      });
+  });
+
+  // Signal that the preview is ready
+  function signalReady() {
+    try {
+      readyAt = Math.round(performance.now());
+    } catch (e) {}
+    if (!window.parent || window.parent === window) return;
+    try {
+      window.parent.postMessage({
+        type: 'miniapp-preview-ready',
+        sessionId: sessionId,
+        ts: Date.now()
+      }, '*');
+    } catch (e) {}
+  }
+
+  // Signal ready on DOMContentLoaded or immediately if already loaded
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', signalReady);
+  } else {
+    // DOM already loaded, signal ready after a small delay to ensure scripts have run
+    setTimeout(signalReady, 100);
+  }
+})();
+</script><script src="https://miniapps.ai/sdk/miniapps-ai-v1.js"></script><script src="https://miniapps.ai/sdk/miniapp-i18n-v1.js"></script><script type="module" src="main.js"></script>
+
+</body></html>

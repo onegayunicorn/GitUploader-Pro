@@ -1,0 +1,119 @@
+{
+  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app" },
+  "hero": {
+    "eyebrow": "A calmer way to move code",
+    "titleFirst": "Bring repositories together.", "titleSecond": "Keep every path safe.",
+    "subtitle": "Preview a repository’s default branch, then commit a namespaced snapshot into your project — workflow files included, safely nested under vendor/.",
+    "cta": "Open repository importer", "secondary": "Explore the toolkit", "trust": "Your token stays in this tab and is never saved.", "artCaption": "Workflow files stay data, not automation.", "profileAria": "GitHub profile: onegayunicorn", "profileTag": "Developer tools · @onegayunicorn"
+  },
+  "proof": { "label": "BUILT FOR THOUGHTFUL REPOSITORY WORK", "safe": "Safe by namespace" },
+  "features": {
+    "eyebrow": "THE WORKFLOW, REIMAGINED", "titleFirst": "The useful parts of Git,", "titleSecond": "without the busywork.", "intro": "Bring code in with a clear view of what changes, where it lands, and how to review it.",
+    "import": { "kicker": "01 / IMPORT", "title": "A snapshot you can inspect", "body": "Read the source default branch, preview its complete file manifest, choose what to include, and keep original paths intact beneath vendor/owner-repo/." },
+    "commit": { "kicker": "02 / COMMIT", "title": "One considered commit", "body": "Create a single commit on the target branch with a message you choose. Existing files at the destination are replaced in that snapshot." },
+    "safe": { "kicker": "03 / SAFE DEFAULTS", "title": "Nested, never run", "body": "Even .github/workflows files stay underneath vendor/, where GitHub Actions won’t treat them as repository workflows." },
+    "auth": { "kicker": "04 / AUTH", "title": "You stay in control", "body": "Use a fine-grained GitHub token with source read access and target contents write access. It lives in memory only." }
+  },
+  "import": {
+    "eyebrow": "REPOSITORY SNAPSHOT", "title": "Import with eyes open.", "intro": "Sign in with a token, find a source repo, review the manifest, then commit its snapshot to a target.",
+    "safety": "This tool creates a Git commit through GitHub’s API. Review the destination branch and the manifest before committing. Existing files at matching vendor paths are replaced. No workflow is triggered by files nested under vendor/."
+  },
+  "steps": { "connect": "Connect", "source": "Choose source", "review": "Review manifest", "commit": "Commit snapshot" },
+  "connect": {
+    "title": "Connect to GitHub", "help": "Token is used for this session only. Never paste a token into a shared device.", "disconnected": "Not connected",
+    "tokenLabel": "Personal access token", "tokenPlaceholder": "github_pat_…", "tokenHint": "Fine-grained token: source Contents read; target Contents read/write and Pages write.",
+    "button": "Connect", "connecting": "Checking token…", "connected": "Connected as {login}", "disconnect": "Disconnect"
+  },
+  "publish": {
+    "kicker": "PUBLISH THIS APP", "title": "Push GitUploader Pro to GitHub Pages",
+    "intro": "Preview the files served by this hosted app, then create a separate commit in the GitUploader-Pro repository and launch the Pages site.",
+    "destination": "Destination repository", "overwriteNote": "This publishes the files available from the current hosted app. Matching files at the repository root may be replaced; your changes are committed on the default branch.",
+    "preview": "Preview app files", "commit": "Commit app & set up Pages", "confirm": "I reviewed the file list and understand matching files in the target may be replaced.",
+    "launch": "Open GitHub Pages", "loading": "Reading files…", "reading": "Reading the app files served from this host…",
+    "previewReady": "Ready to publish {count} app files. Confirm the replacement note to continue.", "previewFailed": "Could not prepare the app file preview.",
+    "sameOriginError": "App files must be hosted on the same site before they can be published.", "fileReadError": "Could not read {path} from this hosted app. Open the hosted Pages app and try again.",
+    "confirmRequired": "Review the files and confirm before committing.", "onlineRequired": "Connect to the internet before publishing.",
+    "committing": "Publishing app…", "checkingTarget": "Checking the GitHub repository and default branch…",
+    "noDefaultBranch": "The target repository has no default branch.", "noBaseTree": "Could not read the target branch. Check repository access and try again.",
+    "uploading": "Uploading app files ({done}/{total})…", "commitMessage": "Publish GitUploader Pro web app",
+    "enablingPages": "Commit created. Setting up GitHub Pages…", "done": "Committed {count} app files to the target repository.",
+    "pagesEnabled": "GitHub Pages is configured. It may take a few minutes for the launch URL to become available.",
+    "committedPagesManual": "The app files were committed, but Pages could not be enabled automatically. Enable Pages for the default branch with the repository root as the source.",
+    "commitOnly": "Commit completed, but Pages setup needs attention.", "commitFailed": "The app could not be committed. No branch update was confirmed."
+  },
+  "source": {
+    "title": "Choose a source repository", "help": "Search repositories available to your connected account.", "searchLabel": "Repository search",
+    "searchPlaceholder": "e.g. design-system", "searchButton": "Search repos", "searching": "Searching…", "searchingStatus": "Looking through repositories…",
+    "private": "Private", "public": "Public", "defaultBranch": "default branch: {branch}", "selectedLabel": "SELECTED SOURCE", "change": "Change",
+    "noResults": "No matching repositories found. Try a different name.", "noDescription": "No description provided.", "select": "Select", "selectAria": "Select {repo}",
+    "resultsCount": "Found {count} repositories.", "searchMinimum": "Enter at least two characters to search."
+  },
+  "target": {
+    "title": "Set your destination", "help": "The source snapshot goes into a unique vendor namespace.", "repoLabel": "Target repository",
+    "repoPlaceholder": "owner/repository", "branchLabel": "Target branch (blank uses default)", "branchPlaceholder": "Use repository default",
+    "namespacePrefix": "Snapshot path", "safe": "workflow-safe", "preview": "Read default branch & preview files", "loadingPreview": "Reading manifest…"
+  },
+  "manifest": {
+    "title": "Review the file manifest", "clear": "Clear preview", "selectAll": "Select all files", "selectedCount": "{selected} of {total} selected",
+    "summary": "Default branch: {branch} · {count} files · {size}", "includeFile": "Include {path}", "nestedWorkflow": "NESTED / NOT RUN",
+    "commitLabel": "Commit message", "commitPlaceholder": "Describe this snapshot", "defaultCommit": "Vendor repository snapshot: {repo}",
+    "commitButton": "Commit snapshot", "committing": "Creating commit…"
+  },
+  "status": {
+    "viewCommit": "View commit", "disconnected": "GitHub session cleared.", "sourceSelected": "Source selected: {repo}", "readingManifest": "Reading the source default branch and file tree…",
+    "manifestReady": "Manifest ready. Select the files you want to include.", "connected": "Connected as {login}. Token is held in memory only.", "sourceCleared": "Source selection cleared.",
+    "previewCleared": "Manifest preview cleared.", "checkTarget": "Checking the target repository and branch…", "uploading": "Copying file contents into target blobs ({done}/{total})…",
+    "commitDone": "Committed {count} files under {path}.", "installUnavailable": "App installation is not available in this browser.", "installInstructions": "Use your browser menu and choose Install app or Add to Home Screen."
+  },
+  "errors": {
+    "connectFirst": "Connect to GitHub before continuing.", "timeout": "GitHub took too long to respond. Please try again.", "network": "Could not reach GitHub. Check your connection and try again.",
+    "badToken": "GitHub did not accept that token. Check it and try again.", "rateLimit": "GitHub’s API rate limit was reached. Wait a little and try again.", "notFound": "Repository, branch, or file was not found. Check access and spelling.",
+    "conflict": "The target branch changed during this import. Preview again and retry.", "githubDetail": "GitHub says: {detail}", "githubGeneric": "GitHub request failed (HTTP {status}).",
+    "noDefaultBranch": "The source repository has no default branch.", "noTree": "Could not read the source branch tree.", "treeTruncated": "GitHub returned a truncated file tree. This repository is too large to preview completely.",
+    "noFiles": "No importable files were found on the default branch.", "tooManyFiles": "This preview contains {count} files. The current safe import limit is {max}.", "targetFormat": "Enter the target repository as owner/repository.",
+    "branchFormat": "Enter a valid branch name, or leave it blank to use the repository default.", "fileTooLarge": "{path} is {size}. The per-file import limit is {max}.",
+    "totalTooLarge": "Selected files total {size}. The per-import limit is {max}.", "commitMessage": "Add a commit message before continuing.", "targetBranchMissing": "The target repository has no usable branch. Create a branch and try again.",
+    "blobUnavailable": "Could not read the content of {path} from GitHub. No commit was created.", "previewFailed": "Could not preview this repository.", "accountUnavailable": "GitHub did not return an account for that token.",
+    "searchFailed": "Could not search repositories.", "commitFailed": "The snapshot could not be committed. No branch update was confirmed."
+  },
+  "platform": {
+    "eyebrow": "MADE FOR YOUR SETUP", "titleFirst": "A lightweight companion.", "titleSecond": "At your desk or on the go.", "intro": "Use the web app as an installable PWA today. Native desktop workflows can extend the same review-first approach.",
+    "web": { "label": "WEB APP · AVAILABLE HERE", "title": "Installable PWA", "body": "Add to your home screen or desktop, with a cached app shell for quick offline loading. GitHub operations still need a connection.", "point1": "Responsive, touch-friendly layout", "point2": "Session-only token handling", "point3": "Offline shell; no cached API data" },
+    "native": { "label": "DESKTOP · EXTENSION PATH", "title": "Native app capabilities", "body": "A future Electron/Tauri shell can add local folder access, system keychain storage, file watchers, and build integrations—with explicit permission prompts.", "point1": "Local folder & ZIP import", "point2": "OS keychain & secure sign-in", "point3": "Build logs and sync review", "note": "Native features require a signed desktop build." }
+  },
+  "closing": { "eyebrow": "LESS CHORE, MORE CLARITY", "titleFirst": "Make the next repo import", "titleSecond": "a reviewable one.", "cta": "Start an import" },
+  "footer": { "copy": "Empowering developers to focus on code, not commands." },
+  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "tools": "Tools", "readme": "README" },
+  "readme": {
+    "eyebrow": "PROJECT README", "title": "A review-first GitHub companion.",
+    "body": "GitUploader Pro helps you inspect repository snapshots, commit imports under vendor/, and launch configured Actions workflows—without pretending browser code can run a local build.",
+    "tag1": "Developer tools", "tag2": "GitHub importer", "tag3": "Installable PWA", "open": "Read README.md", "profile": "GitHub profile"
+  },
+  "devtools": {
+    "eyebrow": "DEVELOPER TOOLKIT", "title": "Inspect locally. Run remotely.",
+    "intro": "Browse repository files in a constrained browser sandbox, then dispatch configured builds and pipelines through GitHub Actions.",
+    "workflowLabel": "REMOTE PIPELINES", "workflowTitle": "GitHub Actions",
+    "workflowHelp": "Uses the target repository above. Load its workflows, choose one, and dispatch it on the selected branch (or its default branch).",
+    "loadWorkflows": "Load workflows", "terminalLabel": "READ-ONLY BROWSER SANDBOX", "terminalTitle": "Repository terminal",
+    "clearTerminal": "Clear", "terminalHelp": "Commands inspect the target repo selected above. No arbitrary shell, package install, or local build execution.",
+    "commandLabel": "Terminal command", "commandPlaceholder": "help · ls · cat package.json · npm run", "runCommand": "Run",
+    "terminalFootnote": "npm and pkg list scripts only. Use GitHub Actions above to run remote builds and workflows.",
+    "terminalWelcome": "Read-only repository sandbox. Type help for supported commands.", "prompt": "›",
+    "helpText": "Available: help, pwd, cd PATH, ls, dir, cat FILE, get FILE, npm run, pkg scripts, git status, build, clear.\nFile commands read the target repository. Build commands do not execute in this browser; use GitHub Actions for remote runs.",
+    "repoFormat": "Set the target repository above as owner/repository first.", "pathBoundary": "Path stays inside the repository root.",
+    "invalidPath": "That path is not supported.", "notAFile": "That path is not a file.", "fileUnavailable": "GitHub did not return readable text for this file.",
+    "noShellOperators": "Shell operators and chained commands are disabled in this sandbox.", "packageReadOnly": "Package actions are read-only here. Use npm run or pkg scripts to inspect package.json; use a GitHub Actions workflow to build.",
+    "noScripts": "No package scripts are defined.", "packageFound": "Scripts in package.json (read-only via {manager}):", "packageBoundary": "Scripts are shown, not executed in this browser.",
+    "packageMissing": "Could not find or read package.json in the current repository folder.", "connected": "GitHub session is connected; repository reads use the token in memory.",
+    "disconnected": "Not connected to GitHub. Connect above to read repository files.", "emptyDirectory": "This folder is empty.", "pathRequired": "Provide a repository file path.",
+    "outputTruncated": "Output shortened for safety.", "gitStatus": "Remote repository: {repo}\nBranch context: {branch}\nThis browser sandbox has no local Git working tree or staged changes.",
+    "defaultBranch": "repository default", "remoteBuildHint": "Local builds are not run in this browser sandbox. Load a configured GitHub Actions workflow above to run builds remotely.",
+    "unknownCommand": "Command not supported: {command}. Type help to see the safe commands.", "commandFailed": "Command could not be completed.",
+    "connectFirst": "Connect to GitHub before loading workflows.", "loadingWorkflows": "Loading workflows from the target repository…",
+    "noWorkflows": "No Actions workflows were found in this repository.", "unnamedWorkflow": "Unnamed workflow", "runWorkflow": "Run workflow",
+    "workflowCount": "Loaded {count} workflows. Dispatch requires an active workflow with workflow_dispatch enabled.",
+    "workflowFailed": "Could not load workflows. Check repository access and Actions permissions.", "dispatching": "Dispatching…",
+    "noBranch": "The repository has no default branch. Enter a branch above.", "dispatched": "Dispatched {name} on {ref}. Check the repository Actions tab for progress.",
+    "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access."
+  }
+}
