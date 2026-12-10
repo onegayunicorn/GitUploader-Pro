@@ -61,12 +61,12 @@ export async function runWebGPUInference(device, model, inputValues) {
     return buffer;
   };
   try {
-    const inputBuffer = makeBuffer({ size: inputBytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
-    const weightBuffer = makeBuffer({ size: weightBytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
-    const biasBuffer = makeBuffer({ size: biasBytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST });
-    const outputBuffer = makeBuffer({ size: outputBytes, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC });
-    const uniformBuffer = makeBuffer({ size: 8, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
-    const readBuffer = makeBuffer({ size: outputBytes, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ });
+    const inputBuffer = makeBuffer({ size: inputBytes, usage: globalThis.GPUBufferUsage.STORAGE | globalThis.GPUBufferUsage.COPY_DST });
+    const weightBuffer = makeBuffer({ size: weightBytes, usage: globalThis.GPUBufferUsage.STORAGE | globalThis.GPUBufferUsage.COPY_DST });
+    const biasBuffer = makeBuffer({ size: biasBytes, usage: globalThis.GPUBufferUsage.STORAGE | globalThis.GPUBufferUsage.COPY_DST });
+    const outputBuffer = makeBuffer({ size: outputBytes, usage: globalThis.GPUBufferUsage.STORAGE | globalThis.GPUBufferUsage.COPY_SRC });
+    const uniformBuffer = makeBuffer({ size: 8, usage: globalThis.GPUBufferUsage.UNIFORM | globalThis.GPUBufferUsage.COPY_DST });
+    const readBuffer = makeBuffer({ size: outputBytes, usage: globalThis.GPUBufferUsage.COPY_DST | globalThis.GPUBufferUsage.MAP_READ });
 
     device.queue.writeBuffer(inputBuffer, 0, new Float32Array(inputValues));
     device.queue.writeBuffer(weightBuffer, 0, new Float32Array(model.weights));
@@ -98,7 +98,7 @@ export async function runWebGPUInference(device, model, inputValues) {
     pass.end();
     encoder.copyBufferToBuffer(outputBuffer, 0, readBuffer, 0, outputBytes);
     device.queue.submit([encoder.finish()]);
-    await readBuffer.mapAsync(GPUMapMode.READ);
+    await readBuffer.mapAsync(globalThis.GPUMapMode.READ);
     const result = Array.from(new Float32Array(readBuffer.getMappedRange().slice(0)));
     readBuffer.unmap();
     return result;
