@@ -1,0 +1,8 @@
+{
+  "mappings": [
+    {
+      "host": "oscillator.pages.local",
+      "dir": "sites/oscillator-playground"
+    }
+  ]
+}
