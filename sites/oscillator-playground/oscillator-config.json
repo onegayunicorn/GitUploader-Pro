@@ -1,0 +1,7 @@
+{
+  "frequency": 440,
+  "amplitude": 0.15,
+  "waveform": "triangle",
+  "siteTitle": "Oscillator playground",
+  "virtualHost": "oscillator.pages.local"
+}
