@@ -1,5 +1,5 @@
-const dns = require('node:dns').promises;
-const net = require('node:net');
+const dns = require('dns').promises;
+const net = require('net');
 
 /**
  * Resolve a hostname to address records, or return an IP literal without performing DNS.

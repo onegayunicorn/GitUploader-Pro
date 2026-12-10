@@ -1,4 +1,4 @@
-const assert = require('node:assert/strict');
+const assert = require('assert').strict;
 const createCors = require('./cors.js');
 const { getClientIp } = require('./ip.js');
 const { resolveHost } = require('./dns.js');

@@ -1,4 +1,4 @@
-const net = require('node:net');
+const net = require('net');
 
 /**
  * Determine a client IP from a trusted X-Forwarded-For chain or the direct socket address.

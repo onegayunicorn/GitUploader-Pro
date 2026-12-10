@@ -94,6 +94,23 @@
       </div>
     </section>
 
+    <section class="section repo-hub wrap" id="project-repos" aria-labelledby="repoHubTitle">
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="repoHub.eyebrow">GITHUB PROJECTS</p><h2 id="repoHubTitle" data-i18n="repoHub.title">Your repositories, ready to use.</h2></div><p data-i18n="repoHub.intro">Open either project on GitHub or set it as a destination for the dashboard’s import and Pages tools.</p></div>
+      <div class="repo-hub-grid">
+        <article class="repo-hub-card">
+          <div class="repo-hub-card__top"><span class="repo-hub-index" aria-hidden="true">01</span><span class="repo-hub-label" data-i18n="repoHub.projectLabel">GITHUB REPOSITORY</span></div>
+          <h3>codex_coder_git_dash</h3><p class="repo-hub-path">onegayunicorn/codex_coder_git_dash</p>
+          <div class="repo-hub-actions"><a class="button button-outline" href="https://github.com/onegayunicorn/codex_coder_git_dash" target="_blank" rel="noopener noreferrer" data-i18n="repoHub.openGitHub">Open on GitHub</a><button class="button button-small button-dark" type="button" data-repo-hub-target="import" data-repo="onegayunicorn/codex_coder_git_dash" data-i18n="repoHub.useImport">Use as import target</button><button class="button button-small button-primary" type="button" data-repo-hub-target="pages" data-repo="onegayunicorn/codex_coder_git_dash" data-i18n="repoHub.usePages">Use for Pages publishing</button></div>
+        </article>
+        <article class="repo-hub-card">
+          <div class="repo-hub-card__top"><span class="repo-hub-index" aria-hidden="true">02</span><span class="repo-hub-label" data-i18n="repoHub.projectLabel">GITHUB REPOSITORY</span></div>
+          <h3>Sovereign-GitSync</h3><p class="repo-hub-path">onegayunicorn/Sovereign-GitSync</p>
+          <div class="repo-hub-actions"><a class="button button-outline" href="https://github.com/onegayunicorn/Sovereign-GitSync" target="_blank" rel="noopener noreferrer" data-i18n="repoHub.openGitHub">Open on GitHub</a><button class="button button-small button-dark" type="button" data-repo-hub-target="import" data-repo="onegayunicorn/Sovereign-GitSync" data-i18n="repoHub.useImport">Use as import target</button><button class="button button-small button-primary" type="button" data-repo-hub-target="pages" data-repo="onegayunicorn/Sovereign-GitSync" data-i18n="repoHub.usePages">Use for Pages publishing</button></div>
+        </article>
+      </div>
+      <p class="repo-hub-status" id="repoHubStatus" role="status" aria-live="polite" hidden=""></p>
+    </section>
+
     <section class="section pages-studio wrap" id="pages-studio" aria-labelledby="pagesStudioTitle">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="pagesStudio.eyebrow">GITHUB PAGES STUDIO</p><h2 id="pagesStudioTitle" data-i18n="pagesStudio.title">Create a hosted oscillator page.</h2></div><p data-i18n="pagesStudio.intro">Build a static GitHub Pages site with a virtual oscillator configuration, preview its files, then commit it to your repository.</p></div>
       <div class="pages-studio-card">
@@ -123,7 +140,7 @@
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="pagesBuilder.previewTask">Prepare Pages preview</strong><span data-i18n="pagesBuilder.previewHelp">Build and review static files before publishing.</span></div><button class="button button-small button-outline" id="taskPreviewPagesButton" type="button" data-i18n="pagesBuilder.previewAction">Open builder</button></article>
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="pagesBuilder.workflowTask">Load repository workflows</strong><span data-i18n="pagesBuilder.workflowHelp">Run configured remote builds and pipelines.</span></div><button class="button button-small button-outline" id="taskLoadWorkflowsButton" type="button" data-i18n="pagesBuilder.workflowAction">Load workflows</button></article>
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="devtools.packageTaskTitle">Build packages on GitHub</strong><span data-i18n="devtools.packageTaskHelp">Run a package workflow remotely in the selected repository.</span></div><button class="button button-small button-outline" id="taskBuildPackagesButton" type="button" data-i18n="devtools.packageTaskAction">Build packages</button></article>
-        <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="serverUtils.taskTitle">serverUtils.taskTitle</strong><span data-i18n="serverUtils.taskHelp">serverUtils.taskHelp</span></div><a class="button button-small button-outline" href="./server-utilities.html" data-i18n="serverUtils.taskAction">serverUtils.taskAction</a></article>
+        <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="serverUtils.taskTitle">Node server utilities</strong><span data-i18n="serverUtils.taskHelp">Open CommonJS CORS, IP, and DNS helpers with a Node test command.</span></div><a class="button button-small button-outline" href="./server-utilities.html" data-i18n="serverUtils.taskAction">Open utilities</a></article>
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="pagesBuilder.publishTask">Publish reviewed Pages site</strong><span data-i18n="pagesBuilder.publishHelp">Requires a fresh preview and explicit confirmation.</span></div><button class="button button-small button-primary" id="taskPublishPagesButton" type="button" data-i18n="pagesBuilder.publishAction">Publish site</button></article>
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="localAI.taskTitle">Open Local AI Lab</strong><span data-i18n="localAI.taskHelp">Try a tiny neural net on your device with no cloud inference.</span></div><a class="button button-small button-outline" href="./local-ai.html" data-i18n="localAI.taskAction">Open local demo</a></article>
         <article class="pages-builder-task"><div class="pages-builder-task__copy"><strong data-i18n="prompt.pipelineTaskTitle">Run a prompt pipeline</strong><span data-i18n="prompt.pipelineTaskHelp">Draft, summarize pasted source, or build an action plan.</span></div><a class="button button-small button-outline" href="./prompt-engine.html" data-i18n="prompt.pipelineTaskAction">Open Prompt Engine</a></article>

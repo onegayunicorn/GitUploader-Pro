@@ -156,6 +156,20 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 @media (max-width: 760px) { .tools-grid { grid-template-columns: 1fr; }.readme-card { align-items: flex-start; flex-direction: column; padding: 25px; }.readme-actions { display: flex; align-items: center; flex-wrap: wrap; }.footer { flex-wrap: wrap; padding-block: 16px; } }
 @media (max-width: 480px) { .devtools-section { padding-block: 62px; }.tool-card { padding: 17px; }.workflow-row { align-items: flex-start; flex-direction: column; }.workflow-row .button { align-self: stretch; }.bottom-nav { justify-content: space-around; gap: 0; padding-inline: 6px; }.bottom-nav a { min-width: 0; flex: 1; flex-direction: column; gap: 3px; padding: 4px 2px; font-size: 9px; }.readme-card { padding: 20px; } }
 
+.repo-hub { padding-block: 68px; }
+.repo-hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.repo-hub-card { min-width: 0; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); }
+.repo-hub-card__top { display: flex; align-items: center; gap: 10px; }
+.repo-hub-index { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 10px; background: var(--surface-soft); color: var(--primary); font-size: 10px; font-weight: 850; }
+.repo-hub-label { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .12em; }
+.repo-hub-card h3 { margin: 18px 0 5px; color: var(--text); font-size: clamp(18px, 2.5vw, 24px); letter-spacing: -.045em; overflow-wrap: anywhere; }
+.repo-hub-path { margin: 0; color: var(--muted); font: 11px ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.repo-hub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.repo-hub-actions .button { min-height: 42px; }
+.repo-hub-status { margin: 14px 0 0; padding: 11px 14px; border-radius: 9px; background: var(--surface-soft); color: var(--primary); font-size: 12px; font-weight: 650; }
+.repo-hub-status[hidden] { display: none; }
+@media (max-width: 680px) { .repo-hub { padding-block: 54px; }.repo-hub-grid { grid-template-columns: 1fr; }.repo-hub-card { padding: 18px; }.repo-hub-actions { display: grid; }.repo-hub-actions .button { width: 100%; } }
+
 .pages-studio { padding-block: 76px; }
 .pages-studio-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .pages-studio-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

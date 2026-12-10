@@ -74,6 +74,17 @@
     "committedManual": "The page files were committed, but GitHub Pages is not confirmed. Enable Pages for this repository, then open the page folder URL.",
     "publishFailed": "The page could not be published. Check repository permissions and try again."
   },
+  "repoHub": {
+    "eyebrow": "GITHUB PROJECTS",
+    "title": "Your repositories, ready to use.",
+    "intro": "Open either project on GitHub or set it as a destination for the dashboard’s import and Pages tools.",
+    "projectLabel": "GITHUB REPOSITORY",
+    "openGitHub": "Open on GitHub",
+    "useImport": "Use as import target",
+    "usePages": "Use for Pages publishing",
+    "importSelected": "{repo} selected as the import destination. Review the target and branch before previewing.",
+    "pagesSelected": "{repo} selected for Pages publishing. Review the page settings and file preview before committing."
+  },
   "source": {
     "title": "Choose a source repository", "help": "Search repositories available to your connected account.", "searchLabel": "Repository search",
     "searchPlaceholder": "e.g. design-system", "searchButton": "Search repos", "searching": "Searching…", "searchingStatus": "Looking through repositories…",
@@ -163,7 +174,7 @@
     "packageBuildFailed": "Could not start the package build. Check workflow inputs, branch, and Actions write permission."
   },
   "serverUtils": {
-    "homeAria": "GitUploader Pro dashboard", "navAria": "Server utilities navigation", "home": "Dashboard", "build": "GitHub package builder", "title": "Node utilities",
+    "documentTitle": "Node Server Utilities · GitUploader Pro", "homeAria": "GitUploader Pro dashboard", "navAria": "Server utilities navigation", "home": "Dashboard", "build": "GitHub package builder", "title": "Node utilities",
     "eyebrow": "NODE-ONLY · NO EXTRA DEPENDENCIES", "heading": "Small server utilities, ready to test.",
     "intro": "CommonJS modules for CORS policy, trusted client IP extraction, and DNS resolution. Run the included tests with Node; GitHub Pages cannot execute server code.",
     "cardsAria": "Node utility modules", "corsTitle": "CORS middleware", "corsBody": "Allow only configured origins, handle preflight requests, and restrict wildcard origins when credentials are enabled.",

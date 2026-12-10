@@ -8,6 +8,7 @@
   --util-line: #dfe5dc;
   --util-soft: #e9efe6;
   --util-focus: #8ebc44;
+  --util-danger: #923f27;
   --util-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --util-radius: 17px;
 }
@@ -47,7 +48,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--util-focus); ou
 .util-button:hover { border-color: var(--util-primary); }
 .util-primary { border-color: var(--util-primary); background: var(--util-primary); color: white; }
 .copy-status { margin: 10px 0 0; color: var(--util-primary); font-size: 12px; }
-.copy-status.error { color: #923f27; }
+.copy-status.error { color: var(--util-danger); }
 .test-links { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 15px; }
 .runtime-note { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px; margin-top: 16px; padding: 19px 22px; background: var(--util-soft); box-shadow: none; }
 .runtime-note strong { color: var(--util-primary); font-size: 13px; }
