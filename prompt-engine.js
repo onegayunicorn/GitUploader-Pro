@@ -111,6 +111,8 @@ async function startPage() {
     if (!files.length) return;
     sourceFilesInput.disabled = true;
     generateButton.disabled = true;
+    attachedSources = [];
+    renderAttachedSources();
     setStatus(t('prompt.readingFiles'));
     try {
       const sources = await readSourceFiles(files);

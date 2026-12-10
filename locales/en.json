@@ -1,5 +1,5 @@
 {
-  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app", "promptEngine": "Prompt Engine", "localAI": "Local AI Lab" },
+  "nav": { "features": "Features", "importer": "Repository importer", "platform": "Platform", "install": "Install app", "promptEngine": "Prompt Engine", "localAI": "Local AI Lab", "virtualDevice": "Virtual Device Lab" },
   "hero": {
     "eyebrow": "A calmer way to move code",
     "titleFirst": "Bring repositories together.", "titleSecond": "Keep every path safe.",
@@ -195,5 +195,25 @@
     "modelFailed": "The demo model could not be loaded. Refresh the page and try again.", "invalidInput": "Enter a finite number in both input fields.", "running": "Running the model locally…",
     "webgpuBadge": "WebGPU", "cpuBadge": "CPU · local", "cpuFallback": "GPU setup failed; using the local CPU path.",
     "complete": "Inference complete. Inputs and outputs stayed on this device.", "inferenceFailed": "Could not run the model. Check the input values and try again."
+  },
+  "virtualDevice": {
+    "documentTitle": "Virtual Device Lab · GitUploader Pro", "homeAria": "GitUploader Pro dashboard", "navAria": "Virtual Device navigation",
+    "dashboard": "Dashboard", "prompt": "Prompt Engine", "localAI": "Local AI Lab", "pageName": "Virtual Device Lab",
+    "eyebrow": "BROWSER-BASED SIMULATION", "title": "Give a virtual device a workload.",
+    "intro": "Adjust its supply and current draw, then watch power and temperature respond over simulated time. Everything runs locally in this page.",
+    "ready": "Ready to simulate", "running": "Simulation running", "paused": "Simulation paused", "elapsedLabel": "Elapsed",
+    "workspaceAria": "Virtual device simulator", "configureEyebrow": "DEVICE SETUP", "configureTitle": "Electrical & thermal limits", "profile": "SIM PROFILE",
+    "voltageLabel": "Supply voltage", "maxCurrentLabel": "Maximum current", "thermalLabel": "Thermal resistance", "currentLabel": "Applied current",
+    "currentHint": "Current is capped at the device’s maximum rating.", "currentHintValue": "Applied current is capped at {value} A.",
+    "start": "Start simulation", "pause": "Pause", "reset": "Reset", "testTitle": "Quick model check", "testHelp": "Verify power, limits, heating, and cooling.", "testRun": "Run checks",
+    "liveEyebrow": "LIVE TELEMETRY", "liveTitle": "Device state", "deviceTag": "DEVICE 01", "readVoltage": "Voltage", "readCurrent": "Current", "readPower": "Power", "readTemperature": "Temperature",
+    "ambient": "AMBIENT", "warm": "WARMING", "meterAria": "Temperature above ambient", "targetCaption": "Steady-state target: 40.0 °C", "targetCaptionValue": "Steady-state target: {value} °C",
+    "physicsNote": "Model: P = V × I. Temperature approaches ambient + (power × thermal resistance) using a stable first-order cooling model.",
+    "aboutEyebrow": "MODEL NOTES", "aboutTitle": "A simplified engineering sandbox.",
+    "aboutBody": "This model is useful for learning and rough intuition, not hardware qualification. Real components have nonlinear thermal, electrical, and environmental behavior.",
+    "footer": "No hardware is connected. Values are simulated in your browser.", "back": "Back to dashboard",
+    "taskTitle": "Simulate a virtual device", "taskHelp": "Explore voltage, current, power, and thermal response locally.", "taskAction": "Open simulator",
+    "invalidSettings": "Check the setup values and stay within the shown input ranges.", "simulationError": "The simulation could not continue. Reset the device and try again.",
+    "resetDone": "Device reset to ambient conditions.", "testsPassed": "All {count} model checks passed.", "testsFailed": "A model check failed. Review the device simulation code.", "startupError": "The simulator could not start. Refresh the page and try again."
   }
 }

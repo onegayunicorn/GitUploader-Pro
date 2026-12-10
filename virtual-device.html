@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f3f4ee">
+  <meta name="description" content="Simulate voltage, current, power, and thermal behavior of a virtual electronic device in your browser.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="virtual-device.css">
+  <title data-i18n="virtualDevice.documentTitle">Virtual Device Lab · GitUploader Pro</title>
+</head>
+<body>
+  <header class="device-header">
+    <a class="device-brand" href="./index.html" data-i18n-aria-label="virtualDevice.homeAria"><span class="device-mark" aria-hidden="true">G</span><span>GitUploader <b>Pro</b></span></a>
+    <nav class="device-nav" aria-label="Virtual Device navigation" data-i18n-aria-label="virtualDevice.navAria">
+      <a href="./index.html" data-i18n="virtualDevice.dashboard">Dashboard</a>
+      <a href="./prompt-engine.html" data-i18n="virtualDevice.prompt">Prompt Engine</a>
+      <a href="./local-ai.html" data-i18n="virtualDevice.localAI">Local AI Lab</a>
+      <a class="is-current" href="./virtual-device.html" aria-current="page" data-i18n="virtualDevice.pageName">Virtual Device Lab</a>
+    </nav>
+  </header>
+  <main class="device-main">
+    <section class="device-intro">
+      <p class="device-eyebrow" data-i18n="virtualDevice.eyebrow">BROWSER-BASED SIMULATION</p>
+      <h1 data-i18n="virtualDevice.title">Give a virtual device a workload.</h1>
+      <p data-i18n="virtualDevice.intro">Adjust its supply and current draw, then watch power and temperature respond over simulated time. Everything runs locally in this page.</p>
+      <div class="simulation-state"><span id="stateDot" class="state-dot" aria-hidden="true"></span><span id="simulationState" role="status" aria-live="polite">Ready to simulate</span><span class="state-divider" aria-hidden="true"></span><span data-i18n="virtualDevice.elapsedLabel">Elapsed</span><strong id="elapsedTime">0.0 s</strong></div>
+    </section>
+    <section class="device-layout" aria-label="Virtual device simulator" data-i18n-aria-label="virtualDevice.workspaceAria">
+      <form class="control-card" id="deviceForm">
+        <div class="card-heading"><div><p class="device-eyebrow" data-i18n="virtualDevice.configureEyebrow">DEVICE SETUP</p><h2 data-i18n="virtualDevice.configureTitle">Electrical &amp; thermal limits</h2></div><span class="device-chip" data-i18n="virtualDevice.profile">SIM PROFILE</span></div>
+        <label class="device-field"><span data-i18n="virtualDevice.voltageLabel">Supply voltage</span><span class="input-unit"><input id="voltageInput" type="number" min="0.1" max="48" step="0.1" value="5" required inputmode="decimal"><span>V</span></span></label>
+        <label class="device-field"><span data-i18n="virtualDevice.maxCurrentLabel">Maximum current</span><span class="input-unit"><input id="maxCurrentInput" type="number" min="0.01" max="10" step="0.01" value="0.5" required inputmode="decimal"><span>A</span></span></label>
+        <label class="device-field"><span data-i18n="virtualDevice.thermalLabel">Thermal resistance</span><span class="input-unit"><input id="thermalInput" type="number" min="0.1" max="100" step="0.1" value="30" required inputmode="decimal"><span>K/W</span></span></label>
+        <label class="device-field range-field"><span><span data-i18n="virtualDevice.currentLabel">Applied current</span><output id="currentValue">0.10 A</output></span><input id="currentInput" type="range" min="0" max="0.5" step="0.01" value="0.1" data-i18n-aria-label="virtualDevice.currentLabel"></label>
+        <p id="controlHint" class="control-hint">Current is capped at the device’s maximum rating.</p>
+        <div class="device-actions"><button class="device-button device-button-primary" id="startButton" type="button" data-i18n="virtualDevice.start">Start simulation</button><button class="device-button device-button-secondary" id="pauseButton" type="button" disabled data-i18n="virtualDevice.pause">Pause</button><button class="device-button device-button-quiet" id="resetButton" type="button" data-i18n="virtualDevice.reset">Reset</button></div>
+        <div class="self-test-row"><div><strong data-i18n="virtualDevice.testTitle">Quick model check</strong><span data-i18n="virtualDevice.testHelp">Verify power, limits, heating, and cooling.</span></div><button class="device-button device-button-secondary" id="testButton" type="button" data-i18n="virtualDevice.testRun">Run checks</button></div>
+        <p id="deviceStatus" class="device-status" role="status" aria-live="polite" hidden></p>
+      </form>
+      <section class="readout-card" aria-labelledby="readoutTitle">
+        <div class="card-heading"><div><p class="device-eyebrow" data-i18n="virtualDevice.liveEyebrow">LIVE TELEMETRY</p><h2 id="readoutTitle" data-i18n="virtualDevice.liveTitle">Device state</h2></div><span id="deviceTag" class="device-tag" data-i18n="virtualDevice.deviceTag">DEVICE 01</span></div>
+        <div class="readout-grid">
+          <article class="readout-tile"><span data-i18n="virtualDevice.readVoltage">Voltage</span><strong id="voltageReadout">5.00 <small>V</small></strong><i class="readout-rule"></i></article>
+          <article class="readout-tile"><span data-i18n="virtualDevice.readCurrent">Current</span><strong id="currentReadout">0.10 <small>A</small></strong><i class="readout-rule"></i></article>
+          <article class="readout-tile readout-emphasis"><span data-i18n="virtualDevice.readPower">Power</span><strong id="powerReadout">0.50 <small>W</small></strong><i class="readout-rule"></i></article>
+          <article class="readout-tile temperature-tile"><div class="temperature-heading"><span data-i18n="virtualDevice.readTemperature">Temperature</span><span id="tempCondition" class="temp-condition">AMBIENT</span></div><strong id="temperatureReadout">25.0 <small>°C</small></strong><div class="temperature-track" role="meter" data-i18n-aria-label="virtualDevice.meterAria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="temperatureBar"></span></div><small id="temperatureTarget" class="temperature-caption" data-i18n="virtualDevice.targetCaption">Steady-state target: 40.0 °C</small></article>
+        </div>
+        <p class="physics-note" data-i18n="virtualDevice.physicsNote">Model: P = V × I. Temperature approaches ambient + (power × thermal resistance) using a stable first-order cooling model.</p>
+      </section>
+    </section>
+    <section class="model-disclaimer"><div><p class="device-eyebrow" data-i18n="virtualDevice.aboutEyebrow">MODEL NOTES</p><h2 data-i18n="virtualDevice.aboutTitle">A simplified engineering sandbox.</h2><p data-i18n="virtualDevice.aboutBody">This model is useful for learning and rough intuition, not hardware qualification. Real components have nonlinear thermal, electrical, and environmental behavior.</p></div><span class="disclaimer-mark" aria-hidden="true">V·I</span></section>
+  </main>
+  <footer class="device-footer"><span data-i18n="virtualDevice.footer">No hardware is connected. Values are simulated in your browser.</span><a href="./index.html" data-i18n="virtualDevice.back">Back to dashboard</a></footer>
+  <script type="module" src="virtual-device.js"></script>
+</body>
+</html>
