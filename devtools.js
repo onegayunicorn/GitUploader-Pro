@@ -3,11 +3,14 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
   const ui = {
     repo: $('targetRepoInput'), branch: $('targetBranchInput'),
     loadWorkflows: $('loadWorkflowsButton'), workflowStatus: $('workflowStatus'), workflowList: $('workflowList'),
-    taskPreview: $('taskPreviewPagesButton'), taskWorkflows: $('taskLoadWorkflowsButton'), taskPublish: $('taskPublishPagesButton'), taskStatus: $('pagesTaskStatus'),
+    findPackageWorkflows: $('findPackageWorkflowsButton'), packageWorkflow: $('packageWorkflowSelect'), packageInputs: $('packageInputsInput'),
+    buildPackages: $('buildPackagesButton'), packageBuildStatus: $('packageBuildStatus'),
+    taskPreview: $('taskPreviewPagesButton'), taskWorkflows: $('taskLoadWorkflowsButton'), taskPublish: $('taskPublishPagesButton'), taskBuildPackages: $('taskBuildPackagesButton'), taskStatus: $('pagesTaskStatus'),
     terminalForm: $('terminalForm'), terminalInput: $('terminalInput'), terminalOutput: $('terminalOutput'), terminalClear: $('terminalClearButton'),
   };
   let cwd = '';
   let output = '';
+  let packageWorkflows = new Map();
 
   function setStatus(message, kind = '') {
     ui.workflowStatus.textContent = message;
@@ -38,6 +41,13 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
 
   mirrorStatus($('pagesBuilderStatus'));
   mirrorStatus(ui.workflowStatus);
+  mirrorStatus(ui.packageBuildStatus);
+
+  function setPackageStatus(message, kind = '') {
+    ui.packageBuildStatus.textContent = message;
+    ui.packageBuildStatus.className = `tool-status ${kind}`;
+    ui.packageBuildStatus.hidden = !message;
+  }
 
   function targetParts() {
     const value = ui.repo.value.trim();
@@ -205,7 +215,102 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
     }
   }
 
+  async function findPackageWorkflows() {
+    if (!isConnected()) { setPackageStatus(t('devtools.connectFirst'), 'error'); return; }
+    let owner; let repo;
+    try { [owner, repo] = targetParts(); } catch (error) { setPackageStatus(error.message, 'error'); return; }
+    ui.findPackageWorkflows.disabled = true;
+    ui.buildPackages.disabled = true;
+    ui.packageWorkflow.replaceChildren(new Option(t('devtools.searchingPackageWorkflows'), ''));
+    ui.packageWorkflow.disabled = true;
+    packageWorkflows = new Map();
+    setPackageStatus(t('devtools.searchingPackageWorkflows'));
+    try {
+      const [workflowData, repository] = await Promise.all([
+        api(`/repos/${owner}/${repo}/actions/workflows?per_page=100`),
+        api(`/repos/${owner}/${repo}`),
+      ]);
+      const workflows = Array.isArray(workflowData?.workflows) ? workflowData.workflows : [];
+      const candidates = workflows.filter((workflow) => workflow.state === 'active'
+        && /(?:package|build|release|artifact|bundle|binary|distribution)/i.test(`${workflow.name || ''} ${workflow.path || ''}`)
+        && typeof workflow.path === 'string');
+      const ref = ui.branch.value.trim() || repository.default_branch;
+      if (!ref) throw new Error(t('devtools.noBranch'));
+      const manual = [];
+      for (const workflow of candidates) {
+        const path = workflow.path.split('/').map(encodeURIComponent).join('/');
+        try {
+          const file = await api(`/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(ref)}`);
+          const yaml = file?.encoding === 'base64' ? decodeContent(file.content) : '';
+          if (/(?:^|\n)\s*(?:['"]workflow_dispatch['"]|workflow_dispatch)\s*:/m.test(yaml)) manual.push(workflow);
+        } catch { /* Offer only workflows whose source can be checked. */ }
+      }
+      if (!manual.length) {
+        ui.packageWorkflow.replaceChildren(new Option(t('devtools.packageWorkflowEmpty'), ''));
+        setPackageStatus(t('devtools.noPackageWorkflows'));
+        return;
+      }
+      const fragment = document.createDocumentFragment();
+      fragment.append(new Option(t('devtools.choosePackageWorkflow'), ''));
+      manual.forEach((workflow) => {
+        packageWorkflows.set(String(workflow.id), workflow);
+        fragment.append(new Option(`${workflow.name || workflow.path} · ${workflow.path}`, String(workflow.id)));
+      });
+      ui.packageWorkflow.replaceChildren(fragment);
+      ui.packageWorkflow.disabled = false;
+      setPackageStatus(t('devtools.packageWorkflowsFound', { count: manual.length }), 'success');
+    } catch (error) {
+      ui.packageWorkflow.replaceChildren(new Option(t('devtools.packageWorkflowEmpty'), ''));
+      setPackageStatus(error?.message || t('devtools.packageWorkflowsFailed'), 'error');
+    } finally {
+      ui.findPackageWorkflows.disabled = false;
+    }
+  }
+
+  async function buildPackages() {
+    if (!isConnected()) { setPackageStatus(t('devtools.connectFirst'), 'error'); return; }
+    let owner; let repo;
+    try { [owner, repo] = targetParts(); } catch (error) { setPackageStatus(error.message, 'error'); return; }
+    const workflow = packageWorkflows.get(ui.packageWorkflow.value);
+    if (!workflow) { setPackageStatus(t('devtools.choosePackageWorkflow'), 'error'); return; }
+    let inputs = {};
+    const rawInputs = ui.packageInputs.value.trim();
+    if (rawInputs) {
+      try {
+        inputs = JSON.parse(rawInputs);
+        if (!inputs || Array.isArray(inputs) || typeof inputs !== 'object'
+          || Object.values(inputs).some((value) => !['string', 'number', 'boolean'].includes(typeof value))) throw new Error();
+        inputs = Object.fromEntries(Object.entries(inputs).map(([key, value]) => [key, String(value)]));
+      } catch {
+        setPackageStatus(t('devtools.invalidPackageInputs'), 'error');
+        return;
+      }
+    }
+    ui.buildPackages.disabled = true;
+    ui.findPackageWorkflows.disabled = true;
+    setPackageStatus(t('devtools.packageBuildStarting'));
+    try {
+      const repository = await api(`/repos/${owner}/${repo}`);
+      const ref = ui.branch.value.trim() || repository.default_branch;
+      if (!ref) throw new Error(t('devtools.noBranch'));
+      await api(`/repos/${owner}/${repo}/actions/workflows/${encodeURIComponent(workflow.id)}/dispatches`, {
+        method: 'POST', body: JSON.stringify({ ref, inputs }),
+      });
+      setPackageStatus(t('devtools.packageBuildDispatched', { name: workflow.name || workflow.path, ref }), 'success');
+    } catch (error) {
+      setPackageStatus(error?.message || t('devtools.packageBuildFailed'), 'error');
+    } finally {
+      ui.buildPackages.disabled = !packageWorkflows.has(ui.packageWorkflow.value);
+      ui.findPackageWorkflows.disabled = false;
+    }
+  }
+
   ui.loadWorkflows.addEventListener('click', loadWorkflows);
+  ui.findPackageWorkflows.addEventListener('click', findPackageWorkflows);
+  ui.packageWorkflow.addEventListener('change', () => {
+    ui.buildPackages.disabled = !packageWorkflows.has(ui.packageWorkflow.value);
+  });
+  ui.buildPackages.addEventListener('click', buildPackages);
   ui.taskPreview.addEventListener('click', () => {
     goTo('pages-studio');
     $('pagesPreviewButton').click();
@@ -214,6 +319,10 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
   ui.taskWorkflows.addEventListener('click', () => {
     goTo('developer-tools');
     ui.loadWorkflows.click();
+  });
+  ui.taskBuildPackages.addEventListener('click', () => {
+    goTo('developer-tools');
+    ui.findPackageWorkflows.click();
   });
   ui.taskPublish.addEventListener('click', () => {
     goTo('pages-studio');

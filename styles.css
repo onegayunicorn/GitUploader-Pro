@@ -110,6 +110,14 @@ h1 em { color: var(--primary); font-family: Georgia, serif; font-weight: 500; }
 .tool-card-heading h3 { margin: 8px 0 0; font-size: 20px; letter-spacing: -.045em; }
 .tool-mark { display: grid; place-items: center; width: 33px; height: 33px; border-radius: 9px; background: var(--surface-soft); color: var(--primary); font: 800 10px var(--font); }
 .tool-copy { margin: 14px 0 17px; color: var(--muted); font-size: 11px; line-height: 1.65; }
+.package-build-panel { margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--line); }
+.package-build-panel h4 { margin: 0; font-size: 15px; letter-spacing: -.025em; }
+.package-build-panel .tool-copy { margin: 9px 0 13px; }
+.package-build-panel .field { margin-top: 13px; }
+.package-build-panel .field select, .package-build-panel .field textarea { width: 100%; min-height: 44px; border: 1px solid var(--line); border-radius: 7px; padding: 10px 12px; background: var(--surface); color: var(--ink); font: 500 12px var(--font); }
+.package-build-panel .field textarea { min-height: 76px; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; line-height: 1.5; }
+.package-build-panel .field select:focus-visible, .package-build-panel .field textarea:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.package-build-panel > .button-primary { margin-top: 13px; }
 .tool-status { margin-top: 13px; padding: 10px 12px; border-radius: 7px; background: var(--surface-soft); color: var(--muted); font-size: 10px; line-height: 1.5; }
 .tool-status.success { background: var(--surface-soft); color: var(--primary); }
 .tool-status.error { background: var(--surface-soft); color: var(--danger); }

@@ -17,6 +17,9 @@ export function runVirtualDeviceTests() {
   device.setCurrent(0.1);
   assert(near(device.getState().power, 0.5), 'P = V times I');
   assert(near(device.setCurrent(0.3).current, 0.2), 'current limit');
+  device.setMaxCurrent(0.1);
+  assert(near(device.getState().current, 0.1), 'dynamic current ceiling');
+  device.setMaxCurrent(0.2);
   device.setCurrent(0.1);
   device.tick(1);
   assert(device.getState().temperatureC > 25, 'device heats under load');

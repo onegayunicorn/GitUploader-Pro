@@ -147,7 +147,20 @@
     "workflowCount": "Loaded {count} workflows. Dispatch requires an active workflow with workflow_dispatch enabled.",
     "workflowFailed": "Could not load workflows. Check repository access and Actions permissions.", "dispatching": "Dispatching…",
     "noBranch": "The repository has no default branch. Enter a branch above.", "dispatched": "Dispatched {name} on {ref}. Check the repository Actions tab for progress.",
-    "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access."
+    "dispatchFailed": "Workflow dispatch failed. Confirm the workflow supports workflow_dispatch and your token has Actions write access.",
+    "packageTaskTitle": "Build packages on GitHub", "packageTaskHelp": "Run a package workflow remotely in the selected repository.", "packageTaskAction": "Build packages",
+    "packageTitle": "Build packages on GitHub", "packageHelp": "Find active package/build workflows that support manual runs. The build runs on GitHub Actions, not in this browser.",
+    "findPackageWorkflows": "Find package workflows", "packageWorkflowLabel": "Package workflow", "packageWorkflowEmpty": "No package workflow selected",
+    "choosePackageWorkflow": "Choose a package workflow", "packageInputsLabel": "Optional workflow inputs (JSON)",
+    "packageInputsPlaceholder": "{ \"version\": \"1.0.0\" }", "packagePermissions": "Your token needs Actions write permission. Workflow inputs must match the selected workflow’s configuration.",
+    "buildPackages": "Build packages", "searchingPackageWorkflows": "Checking active package workflows for manual-run support…",
+    "noPackageWorkflows": "No active package/build workflow with workflow_dispatch was found on this branch.",
+    "packageWorkflowsFound": "Found {count} manually runnable package workflow(s). Select one to continue.",
+    "packageWorkflowsFailed": "Could not find package workflows. Check repository access and Actions permissions.",
+    "invalidPackageInputs": "Inputs must be a JSON object with string, number, or boolean values.",
+    "packageBuildStarting": "Sending package build request to GitHub Actions…",
+    "packageBuildDispatched": "Started {name} on {ref}. Check the repository Actions tab for build progress and artifacts.",
+    "packageBuildFailed": "Could not start the package build. Check workflow inputs, branch, and Actions write permission."
   },
   "prompt": {
     "navAria": "Prompt Engine navigation", "brandAria": "GitUploader Pro home", "home": "Home", "importer": "Repository importer", "navTitle": "Prompt Engine",

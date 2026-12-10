@@ -1,13 +1,13 @@
 import { DEFAULT_CONFIG } from './config.js';
-import { clamp, celsiusToKelvin, requirePositive, temperatureRise } from './utils.js';
+import { celsiusToKelvin, requirePositive, requireRange, temperatureRise } from './utils.js';
 
 export class VirtualDevice {
   constructor(options = {}) {
     const cfg = { ...DEFAULT_CONFIG.device, ...options };
-    this.voltage = clamp(Number(cfg.powerVoltage), DEFAULT_CONFIG.limits.voltage.min, DEFAULT_CONFIG.limits.voltage.max);
-    this.maxCurrent = clamp(Number(cfg.maxCurrent), DEFAULT_CONFIG.limits.maxCurrent.min, DEFAULT_CONFIG.limits.maxCurrent.max);
+    this.voltage = requireRange('Voltage', Number(cfg.powerVoltage), DEFAULT_CONFIG.limits.voltage.min, DEFAULT_CONFIG.limits.voltage.max);
+    this.maxCurrent = requireRange('Maximum current', Number(cfg.maxCurrent), DEFAULT_CONFIG.limits.maxCurrent.min, DEFAULT_CONFIG.limits.maxCurrent.max);
     this.ambientTempC = Number(cfg.temperature);
-    this.thermalResistance = clamp(Number(cfg.thermalResistance), DEFAULT_CONFIG.limits.thermalResistance.min, DEFAULT_CONFIG.limits.thermalResistance.max);
+    this.thermalResistance = requireRange('Thermal resistance', Number(cfg.thermalResistance), DEFAULT_CONFIG.limits.thermalResistance.min, DEFAULT_CONFIG.limits.thermalResistance.max);
     this.thermalTimeConstant = requirePositive('Thermal time constant', Number(cfg.thermalTimeConstant));
     if (!Number.isFinite(this.ambientTempC) || this.ambientTempC < -100 || this.ambientTempC > 200) {
       throw new RangeError('Ambient temperature must be between -100 and 200 °C.');

@@ -20,6 +20,13 @@ export function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
 }
 
+export function requireRange(name, value, min, max) {
+  if (!Number.isFinite(value) || value < min || value > max) {
+    throw new RangeError(`${name} must be between ${min} and ${max}.`);
+  }
+  return value;
+}
+
 export function requirePositive(name, value, allowZero = false) {
   if (!Number.isFinite(value) || (allowZero ? value < 0 : value <= 0)) {
     throw new RangeError(`${name} must be a finite ${allowZero ? 'non-negative' : 'positive'} number.`);
