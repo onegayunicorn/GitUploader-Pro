@@ -1,0 +1,6 @@
+{
+  "pagesBuilder.title": "Pages build tasks",
+  "pagesBuilder.previewTask": "Prepare Pages preview",
+  "pagesBuilder.workflowTask": "Load repository workflows",
+  "pagesBuilder.publishTask": "Publish reviewed Pages site"
+}

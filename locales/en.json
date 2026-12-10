@@ -41,6 +41,39 @@
     "committedPagesManual": "The app files were committed, but Pages could not be enabled automatically. Enable Pages for the default branch with the repository root as the source.",
     "commitOnly": "Commit completed, but Pages setup needs attention.", "commitFailed": "The app could not be committed. No branch update was confirmed."
   },
+  "pagesBuilder": {
+    "taskGroup": "Pages builder tasks",
+    "previewTask": "Prepare Pages preview", "previewHelp": "Build and review static files before publishing.", "previewAction": "Open builder", "previewStarted": "Pages preview is being prepared in the Studio above.",
+    "workflowTask": "Load repository workflows", "workflowHelp": "Run configured remote builds and pipelines.", "workflowAction": "Load workflows",
+    "publishTask": "Publish reviewed Pages site", "publishHelp": "Requires a fresh preview and explicit confirmation.", "publishAction": "Publish site",
+    "reviewBeforePublish": "Prepare the Pages preview and confirm its file list before publishing.", "publishStarted": "Publishing the reviewed Pages site…"
+  },
+  "pagesStudio": {
+    "eyebrow": "GITHUB PAGES STUDIO", "title": "Create a hosted oscillator page.",
+    "intro": "Build a static GitHub Pages site with a virtual oscillator configuration, preview its files, then commit it to your repository.",
+    "siteTitle": "Page title", "siteTitlePlaceholder": "A short title for your hosted page", "siteSlug": "Page folder name",
+    "slugHelp": "Published under sites/name/ in the selected repository.", "repoLabel": "Target repository", "repoPlaceholder": "owner/repository",
+    "branchLabel": "Target branch", "branchPlaceholder": "Use repository default", "hostLabel": "Virtual host label",
+    "hostHelp": "Configuration label only; custom DNS is set separately in GitHub Pages.", "waveformLabel": "Waveform",
+    "waveSine": "Sine", "waveTriangle": "Triangle", "waveSquare": "Square", "waveSawtooth": "Sawtooth",
+    "frequencyLabel": "Frequency", "gainLabel": "Output level", "livePreview": "Live tone preview",
+    "audioNote": "Audio is generated in your browser and starts only when you press play.", "playTone": "Play tone", "stopTone": "Stop",
+    "preview": "Preview page files", "publish": "Commit page & publish", "confirm": "I reviewed these files and understand existing files in this page folder may be replaced.",
+    "frameTitle": "Generated Pages site preview", "openSite": "Open published page",
+    "staticNote": "GitHub Pages serves static files; it does not run a backend server. This page’s oscillator runs locally in each visitor’s browser.",
+    "generatedEyebrow": "Virtual oscillator · GitHub Pages", "generatedStart": "Start tone", "generatedStop": "Stop",
+    "generatedHint": "Audio starts only after you press Start. Your browser may ask for an audio permission gesture.",
+    "generatedAudioError": "Audio could not start in this browser. Try a current browser with audio support.",
+    "titleRequired": "Enter a title for the hosted page.", "slugRequired": "Enter a valid page folder name.",
+    "repoFormat": "Enter the target repository as owner/repository.", "branchFormat": "Enter a valid branch name or leave it blank.",
+    "settingsInvalid": "Check the oscillator frequency and output level.", "previewReady": "Page files are ready under {path}. Review and confirm before publishing.", "previewStale": "Settings changed. Preview the page files again before publishing.",
+    "tonePlaying": "Preview tone is playing. Use Stop to silence it.", "audioUnavailable": "Audio preview is unavailable in this browser.",
+    "onlineRequired": "Connect to the internet before publishing.", "publishing": "Publishing page…", "checking": "Checking repository and branch…",
+    "noBranch": "The repository has no default branch. Enter a target branch.", "noTree": "Could not read the target branch. Check repository access and try again.",
+    "commitCreated": "Page files committed. Checking GitHub Pages configuration…", "published": "Published files under {path}",
+    "committedManual": "The page files were committed, but GitHub Pages is not confirmed. Enable Pages for this repository, then open the page folder URL.",
+    "publishFailed": "The page could not be published. Check repository permissions and try again."
+  },
   "source": {
     "title": "Choose a source repository", "help": "Search repositories available to your connected account.", "searchLabel": "Repository search",
     "searchPlaceholder": "e.g. design-system", "searchButton": "Search repos", "searching": "Searching…", "searchingStatus": "Looking through repositories…",
@@ -83,7 +116,7 @@
   },
   "closing": { "eyebrow": "LESS CHORE, MORE CLARITY", "titleFirst": "Make the next repo import", "titleSecond": "a reviewable one.", "cta": "Start an import" },
   "footer": { "copy": "Empowering developers to focus on code, not commands." },
-  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "tools": "Tools", "readme": "README" },
+  "bottom": { "aria": "Page sections", "home": "Home", "importer": "Import", "pages": "Pages", "tools": "Tools", "readme": "README" },
   "readme": {
     "eyebrow": "PROJECT README", "title": "A review-first GitHub companion.",
     "body": "GitUploader Pro helps you inspect repository snapshots, commit imports under vendor/, and launch configured Actions workflows—without pretending browser code can run a local build.",

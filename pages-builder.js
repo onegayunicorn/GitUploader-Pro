@@ -1,3 +1,7 @@
+import { buildPagesServer } from './src/builder/pagesServerBuilder.js';
+import { publishToGitHubPages } from './src/publish/pagesPublish.js';
+import { Oscillator } from './src/lib/oscillator.js';
+
 export function initializePagesBuilder({ api, t, setBusy }) {
   const $ = (id) => document.getElementById(id);
   const ui = {
@@ -53,12 +57,21 @@ export function initializePagesBuilder({ api, t, setBusy }) {
   }
 
   function buildPage(settings) {
+    const oscillatorSettings = new Oscillator({ frequency: settings.frequency, amplitude: settings.gain, waveform: settings.waveform }).toJSON();
     const config = {
       siteTitle: settings.title,
       virtualHost: settings.host,
-      waveform: settings.waveform,
-      frequencyHz: settings.frequency,
-      gain: settings.gain,
+      waveform: oscillatorSettings.waveform,
+      frequencyHz: oscillatorSettings.frequency,
+      gain: oscillatorSettings.amplitude,
+      eyebrow: t('pagesStudio.generatedEyebrow'),
+      waveformLabel: t('pagesStudio.waveformLabel'),
+      frequencyLabel: t('pagesStudio.frequencyLabel'),
+      levelLabel: t('pagesStudio.gainLabel'),
+      startLabel: t('pagesStudio.generatedStart'),
+      stopLabel: t('pagesStudio.generatedStop'),
+      hint: t('pagesStudio.generatedHint'),
+      audioError: t('pagesStudio.generatedAudioError'),
     };
     return `<!doctype html>
 <html lang="en">
@@ -70,22 +83,18 @@ export function initializePagesBuilder({ api, t, setBusy }) {
 :root{color-scheme:dark;--bg:#10251f;--panel:#19372d;--line:#315346;--ink:#f0f4ed;--muted:#b4c6b8;--accent:#c6f06d}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 20% 5%,#244c3c 0,transparent 45%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}.card{width:min(100%,620px);padding:clamp(24px,6vw,44px);border:1px solid var(--line);border-radius:24px;background:rgba(25,55,45,.94);box-shadow:0 24px 80px #0004}.eyebrow{margin:0 0 10px;color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}h1{margin:0;font-size:clamp(32px,8vw,54px);line-height:1.02;letter-spacing:-.05em;overflow-wrap:anywhere}.host{margin:14px 0 28px;color:var(--muted);font-family:ui-monospace,monospace;font-size:13px}.meter{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-top:1px solid var(--line);color:var(--muted)}.meter strong{color:var(--ink);font-family:ui-monospace,monospace}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}button{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--accent);color:#14251a;font:700 15px system-ui,sans-serif;cursor:pointer}button.secondary{border:1px solid var(--line);background:transparent;color:var(--ink)}button:focus-visible{outline:3px solid white;outline-offset:3px}.hint{margin:19px 0 0;color:var(--muted);font-size:12px}
 </style>
 </head>
-<body><main class="card"><p class="eyebrow">Virtual oscillator · GitHub Pages</p><h1 id="title"></h1><p class="host" id="host"></p><div class="meter"><span>Waveform</span><strong id="wave"></strong></div><div class="meter"><span>Frequency</span><strong id="frequency"></strong></div><div class="meter"><span>Output level</span><strong id="gain"></strong></div><div class="actions"><button id="play" type="button">Start tone</button><button class="secondary" id="stop" type="button">Stop</button></div><p class="hint">Audio starts only after you press Start. Your browser may ask for an audio permission gesture.</p></main>
+<body><main class="card"><p class="eyebrow" id="eyebrow"></p><h1 id="title"></h1><p class="host" id="host"></p><div class="meter"><span id="waveLabel"></span><strong id="wave"></strong></div><div class="meter"><span id="frequencyLabel"></span><strong id="frequency"></strong></div><div class="meter"><span id="gainLabel"></span><strong id="gain"></strong></div><div class="actions"><button id="play" type="button"></button><button class="secondary" id="stop" type="button"></button></div><p class="hint" id="hint"></p></main>
 <script>
-const config=${safeJson(config)};document.getElementById('title').textContent=config.siteTitle;document.getElementById('host').textContent='Virtual host label · '+config.virtualHost;document.getElementById('wave').textContent=config.waveform;document.getElementById('frequency').textContent=config.frequencyHz+' Hz';document.getElementById('gain').textContent=Math.round(config.gain*100)+'%';let context=null,osc=null,volume=null;document.getElementById('play').addEventListener('click',async()=>{try{if(osc)return;context=context||new(window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')await context.resume();osc=context.createOscillator();volume=context.createGain();osc.type=config.waveform;osc.frequency.value=config.frequencyHz;volume.gain.value=config.gain;osc.connect(volume);volume.connect(context.destination);osc.start()}catch(error){document.querySelector('.hint').textContent='Audio could not start in this browser. Try a current browser with audio support.'}});document.getElementById('stop').addEventListener('click',()=>{if(osc){osc.stop();osc.disconnect();osc=null}if(volume){volume.disconnect();volume=null}});
+const config=${safeJson(config)};document.getElementById('eyebrow').textContent=config.eyebrow;document.getElementById('title').textContent=config.siteTitle;document.getElementById('host').textContent=config.virtualHost;document.getElementById('waveLabel').textContent=config.waveformLabel;document.getElementById('frequencyLabel').textContent=config.frequencyLabel;document.getElementById('gainLabel').textContent=config.levelLabel;document.getElementById('wave').textContent=config.waveform;document.getElementById('frequency').textContent=config.frequencyHz+' Hz';document.getElementById('gain').textContent=Math.round(config.gain*100)+'%';document.getElementById('play').textContent=config.startLabel;document.getElementById('stop').textContent=config.stopLabel;document.getElementById('hint').textContent=config.hint;let context=null,osc=null,volume=null;document.getElementById('play').addEventListener('click',async()=>{try{if(osc)return;context=context||new(window.AudioContext||window.webkitAudioContext)();if(context.state==='suspended')await context.resume();osc=context.createOscillator();volume=context.createGain();osc.type=config.waveform;osc.frequency.value=config.frequencyHz;volume.gain.value=config.gain;osc.connect(volume);volume.connect(context.destination);osc.start()}catch(error){document.querySelector('.hint').textContent=config.audioError}});document.getElementById('stop').addEventListener('click',()=>{if(osc){osc.stop();osc.disconnect();osc=null}if(volume){volume.disconnect();volume=null}});
 </script></body></html>`;
   }
 
   function renderPreview(settings) {
     const path = `sites/${settings.slug}`;
     const page = buildPage(settings);
-    const config = JSON.stringify({ siteTitle: settings.title, virtualHost: settings.host, waveform: settings.waveform, frequencyHz: settings.frequency, gain: settings.gain }, null, 2);
     staged = {
       settings,
-      files: [
-        { path: `${path}/index.html`, content: page },
-        { path: `${path}/oscillator-config.json`, content: config },
-      ],
+      files: buildPagesServer({ settings, pageHtml: page }),
     };
     ui.fileList.replaceChildren();
     staged.files.forEach((file) => {
@@ -149,6 +158,17 @@ const config=${safeJson(config)};document.getElementById('title').textContent=co
     }
   }
 
+  function invalidateStagedPreview() {
+    if (!staged) return;
+    staged = null;
+    ui.confirmRow.hidden = true;
+    ui.confirm.checked = false;
+    ui.publish.disabled = true;
+    ui.previewFrame.hidden = true;
+    ui.fileList.hidden = true;
+    status(t('pagesStudio.previewStale'), '');
+  }
+
   async function publish() {
     if (!staged || !ui.confirm.checked) return;
     if (!window.navigator.onLine) { status(t('pagesStudio.onlineRequired'), 'error'); return; }
@@ -159,43 +179,21 @@ const config=${safeJson(config)};document.getElementById('title').textContent=co
     ui.launch.hidden = true;
     status(t('pagesStudio.checking'), '');
     try {
-      const owner = encodeURIComponent(settings.owner);
-      const repo = encodeURIComponent(settings.repo);
-      const target = await api(`/repos/${owner}/${repo}`);
-      const branchName = settings.branch || target.default_branch;
-      if (!branchName) throw new Error(t('pagesStudio.noBranch'));
-      const branch = await api(`/repos/${owner}/${repo}/branches/${encodeURIComponent(branchName)}`);
-      const parentSha = branch?.commit?.sha;
-      const baseTreeSha = branch?.commit?.commit?.tree?.sha;
-      if (!parentSha || !baseTreeSha) throw new Error(t('pagesStudio.noTree'));
-      const entries = [];
-      for (const file of files) {
-        const blob = await api(`/repos/${owner}/${repo}/git/blobs`, {
-          method: 'POST',
-          body: JSON.stringify({ content: file.content, encoding: 'utf-8' }),
-        });
-        entries.push({ path: file.path, mode: '100644', type: 'blob', sha: blob.sha });
-      }
-      const tree = await api(`/repos/${owner}/${repo}/git/trees`, {
-        method: 'POST',
-        body: JSON.stringify({ base_tree: baseTreeSha, tree: entries }),
+      const published = await publishToGitHubPages({
+        api,
+        repository: `${settings.owner}/${settings.repo}`,
+        branch: settings.branch,
+        files,
+        message: `Publish Pages oscillator: ${settings.title}`,
       });
-      const commit = await api(`/repos/${owner}/${repo}/git/commits`, {
-        method: 'POST',
-        body: JSON.stringify({ message: `Publish Pages oscillator: ${settings.title}`, tree: tree.sha, parents: [parentSha] }),
-      });
-      const refPath = branchName.split('/').map(encodeURIComponent).join('/');
-      await api(`/repos/${owner}/${repo}/git/refs/heads/${refPath}`, {
-        method: 'PATCH',
-        body: JSON.stringify({ sha: commit.sha, force: false }),
-      });
+      const { owner, repo, branch: branchName } = published;
       status(t('pagesStudio.commitCreated'), '');
       let pages = null;
       try {
-        pages = await api(`/repos/${owner}/${repo}/pages`);
+        pages = await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pages`);
       } catch {
         try {
-          pages = await api(`/repos/${owner}/${repo}/pages`, {
+          pages = await api(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pages`, {
             method: 'PUT',
             body: JSON.stringify({ source: { branch: branchName, path: '/' } }),
           });
@@ -227,11 +225,15 @@ const config=${safeJson(config)};document.getElementById('title').textContent=co
 
   ui.title.addEventListener('input', () => {
     if (!ui.slug.dataset.edited) ui.slug.value = slugify(ui.title.value);
+    invalidateStagedPreview();
   });
-  ui.slug.addEventListener('input', () => { ui.slug.dataset.edited = 'true'; });
-  ui.frequency.addEventListener('input', updateControls);
-  ui.gain.addEventListener('input', updateControls);
-  ui.waveform.addEventListener('change', updateControls);
+  ui.slug.addEventListener('input', () => { ui.slug.dataset.edited = 'true'; invalidateStagedPreview(); });
+  ui.repo.addEventListener('input', invalidateStagedPreview);
+  ui.branch.addEventListener('input', invalidateStagedPreview);
+  ui.host.addEventListener('input', invalidateStagedPreview);
+  ui.frequency.addEventListener('input', () => { updateControls(); invalidateStagedPreview(); });
+  ui.gain.addEventListener('input', () => { updateControls(); invalidateStagedPreview(); });
+  ui.waveform.addEventListener('change', () => { updateControls(); invalidateStagedPreview(); });
   ui.play.addEventListener('click', startPreviewTone);
   ui.stop.addEventListener('click', stopPreviewTone);
   ui.preview.addEventListener('click', () => {

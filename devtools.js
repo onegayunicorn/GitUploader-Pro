@@ -3,6 +3,7 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
   const ui = {
     repo: $('targetRepoInput'), branch: $('targetBranchInput'),
     loadWorkflows: $('loadWorkflowsButton'), workflowStatus: $('workflowStatus'), workflowList: $('workflowList'),
+    taskPreview: $('taskPreviewPagesButton'), taskWorkflows: $('taskLoadWorkflowsButton'), taskPublish: $('taskPublishPagesButton'), taskStatus: $('pagesTaskStatus'),
     terminalForm: $('terminalForm'), terminalInput: $('terminalInput'), terminalOutput: $('terminalOutput'), terminalClear: $('terminalClearButton'),
   };
   let cwd = '';
@@ -12,6 +13,16 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
     ui.workflowStatus.textContent = message;
     ui.workflowStatus.className = `tool-status ${kind}`;
     ui.workflowStatus.hidden = !message;
+  }
+
+  function setTaskStatus(message, kind = '') {
+    ui.taskStatus.textContent = message;
+    ui.taskStatus.className = `tool-status ${kind}`;
+    ui.taskStatus.hidden = !message;
+  }
+
+  function goTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function targetParts() {
@@ -181,6 +192,28 @@ export function initializeDeveloperTools({ api, t, isConnected }) {
   }
 
   ui.loadWorkflows.addEventListener('click', loadWorkflows);
+  ui.taskPreview.addEventListener('click', () => {
+    goTo('pages-studio');
+    $('pagesPreviewButton').click();
+    setTaskStatus(t('pagesBuilder.previewStarted'));
+  });
+  ui.taskWorkflows.addEventListener('click', () => {
+    goTo('developer-tools');
+    ui.loadWorkflows.click();
+  });
+  ui.taskPublish.addEventListener('click', () => {
+    goTo('pages-studio');
+    const publishButton = $('pagesPublishButton');
+    const confirmation = $('pagesConfirm');
+    if (publishButton.disabled || !confirmation.checked) {
+      setTaskStatus(t('pagesBuilder.reviewBeforePublish'), 'error');
+      $('pagesConfirmRow').hidden = false;
+      confirmation.focus({ preventScroll: true });
+      return;
+    }
+    setTaskStatus(t('pagesBuilder.publishStarted'));
+    publishButton.click();
+  });
   ui.terminalForm.addEventListener('submit', async (event) => {
     event.preventDefault();
     const command = ui.terminalInput.value.trim();

@@ -149,7 +149,7 @@ body { padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
 @media (max-width: 480px) { .devtools-section { padding-block: 62px; }.tool-card { padding: 17px; }.workflow-row { align-items: flex-start; flex-direction: column; }.workflow-row .button { align-self: stretch; }.bottom-nav { justify-content: space-around; gap: 0; padding-inline: 6px; }.bottom-nav a { min-width: 0; flex: 1; flex-direction: column; gap: 3px; padding: 4px 2px; font-size: 9px; }.readme-card { padding: 20px; } }
 
 .pages-studio { padding-block: 76px; }
-.pages-studio-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-soft); }
+.pages-studio-card { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
 .pages-studio-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .pages-studio-fields .field { min-width: 0; }
 .pages-studio-fields select { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--text); font: inherit; }

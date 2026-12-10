@@ -9,8 +9,10 @@ GitUploader Pro is a browser-based GitHub companion for reviewing repository sna
 - **Repository importer:** search repositories you can access, inspect the source default branch, preview its file manifest, select files, and create one commit under `vendor/owner-repo/`.
 - **Workflow-safe snapshots:** source paths stay intact, including `.github/workflows/`, but remain nested under `vendor/` so they are data in the destination repository—not active workflows.
 - **App publishing:** preview the hosted app files, confirm possible root replacements, commit the app to the configured repository, and request GitHub Pages setup.
-- **Pages Studio:** create a separate static page under `sites/name/`, configure its virtual host label and oscillator waveform/frequency/level, preview the generated page, and commit it to a selected repository. The generated tone runs in the visitor’s browser.
+- **Pages Studio:** create a separate static page under `sites/name/`, configure its virtual host label and oscillator waveform/frequency/level, preview the generated page, host mapping, and oscillator config, then commit them to a selected repository. The generated tone runs in the visitor’s browser.
+- **Task dashboard:** jump directly to the Pages preview, load repository workflows, or publish a reviewed Pages build. Publishing always requires the current preview and confirmation.
 - **Developer tools:** inspect files and package scripts through a constrained browser terminal, and browse or dispatch GitHub Actions workflows remotely.
+- **Reusable Pages modules:** `src/config/virtualHost.js`, `src/lib/oscillator.js`, `src/builder/pagesServerBuilder.js`, and `src/publish/pagesPublish.js` provide safe, browser-compatible configuration, file generation, and GitHub API commits.
 - **Installable PWA:** install from a supported browser and cache the app shell for faster/offline startup. GitHub API operations require a network connection.
 
 ## Use the hosted app

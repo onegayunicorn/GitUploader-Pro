@@ -1,5 +1,5 @@
-const CACHE_NAME = 'gituploader-shell-v4';
-const APP_SHELL = ['./', './index.html', './styles.css', './main.js', './devtools.js', './pages-builder.js', './publish.js', './hosted-localization.js', './locales/en.json', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'gituploader-shell-v5';
+const APP_SHELL = ['./', './index.html', './styles.css', './src/styles/pagesBuilder.css', './main.js', './devtools.js', './pages-builder.js', './src/publish/pagesPublish.js', './src/builder/pagesServerBuilder.js', './src/config/virtualHost.js', './src/lib/oscillator.js', './publish.js', './hosted-localization.js', './locales/en.json', './src/i18n/pagesBuilder.json', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)).then(() => self.skipWaiting()));
